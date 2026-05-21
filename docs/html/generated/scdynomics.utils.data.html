@@ -1,0 +1,322 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scdynomics.utils.data &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="scdynomics.utils.data.corpus" href="scdynomics.utils.data.corpus.html" />
+    <link rel="prev" title="scdynomics.utils" href="scdynomics.utils.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.Masked_Pretrainer.html">scdynomics.Masked_Pretrainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.bimodal_pretrain.html">scdynomics.bimodal_pretrain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Encoder.html">scdynomics.FT_Encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Masked_Tuner.html">scdynomics.FT_Masked_Tuner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_MLP_Classifier.html">scdynomics.FT_MLP_Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_kfold_classification.html">scdynomics.ft_kfold_classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_predict.html">scdynomics.ft_clf_predict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_explain.html">scdynomics.ft_clf_explain</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="scdynomics.utils.html">scdynomics.utils</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.html#scdynomics.utils.l1_normalize"><code class="docutils literal notranslate"><span class="pre">l1_normalize()</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">scdynomics.utils.data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.utils.data.Multimodal_Corpus"><code class="docutils literal notranslate"><span class="pre">Multimodal_Corpus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.utils.data.Repr_Corpus"><code class="docutils literal notranslate"><span class="pre">Repr_Corpus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.utils.data.Tensor_Corpus"><code class="docutils literal notranslate"><span class="pre">Tensor_Corpus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.utils.data.kfold_random_split"><code class="docutils literal notranslate"><span class="pre">kfold_random_split()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.utils.data.random_split"><code class="docutils literal notranslate"><span class="pre">random_split()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.corpus.html">scdynomics.utils.data.corpus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.reader.html">scdynomics.utils.data.reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.splitter.html">scdynomics.utils.data.splitter</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.json.html">scdynomics.utils.json</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.pp.html">scdynomics.utils.pp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.ref.html">scdynomics.utils.ref</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.trainer.html">scdynomics.utils.trainer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="scdynomics.utils.html">scdynomics.utils</a></li>
+      <li class="breadcrumb-item active">scdynomics.utils.data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/generated/scdynomics.utils.data.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-scdynomics.utils.data">
+<span id="scdynomics-utils-data"></span><h1>scdynomics.utils.data<a class="headerlink" href="#module-scdynomics.utils.data" title="Link to this heading"></a></h1>
+<p>Data handling and splitting functions for scDynOmics</p>
+<p>author: jy</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="scdynomics.utils.data.Multimodal_Corpus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.</span></span><span class="sig-name descname"><span class="pre">Multimodal_Corpus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.Multimodal_Corpus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></p>
+<p>A PyTorch Dataset designed for loading and handling multimodal single-cell data.</p>
+<p>This dataset integrates with AnnData objects to extract specified modalities 
+(layers) and labels, preparing the raw data to be tokenized and ingested 
+by the model.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.data.Multimodal_Corpus.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adata_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">anndata.AnnData</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">monomodal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">['X']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze_multimodal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">numpy.float32</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.Multimodal_Corpus.__init__" title="Link to this definition"></a></dt>
+<dd><dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>adata_path</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The file path to the <code class="docutils literal notranslate"><span class="pre">.h5ad</span></code> file containing the dataset.</p>
+</dd>
+<dt><strong>adata</strong>: <code class="docutils literal notranslate"><span class="pre">ad.AnnData</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>An existing AnnData object. If provided, overrides <code class="docutils literal notranslate"><span class="pre">adata_path</span></code>.</p>
+</dd>
+<dt><strong>backed</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>If True, loads the AnnData file in backed mode to minimize memory usage.</p>
+</dd>
+<dt><strong>monomodal</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Restricts the output to a single specified modality.</p>
+</dd>
+<dt><strong>layers</strong>: <code class="docutils literal notranslate"><span class="pre">list</span></code> (default: [‘X’])</dt><dd><p>A list of layers to extract and concatenate from the AnnData object.</p>
+</dd>
+<dt><strong>label_key</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The column name in <code class="docutils literal notranslate"><span class="pre">adata.obs</span></code> containing categorical target labels for supervised tasks.</p>
+</dd>
+<dt><strong>squeeze_multimodal</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>If True, reshapes the output tensor to (1, -1, 1).</p>
+</dd>
+<dt><strong>dtype</strong>: <code class="docutils literal notranslate"><span class="pre">type</span></code> (default: <code class="docutils literal notranslate"><span class="pre">np.float32</span></code>)</dt><dd><p>The numpy data type for the returned arrays.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.data.Multimodal_Corpus.stratify">
+<span class="sig-name descname"><span class="pre">stratify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">class_label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actual_label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="scdynomics.utils.data.corpus.html#scdynomics.utils.data.corpus.Multimodal_Corpus" title="scdynomics.utils.data.corpus.Multimodal_Corpus"><span class="pre">Multimodal_Corpus</span></a></span></span><a class="headerlink" href="#scdynomics.utils.data.Multimodal_Corpus.stratify" title="Link to this definition"></a></dt>
+<dd><p>Stratify the dataset by the label</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>class_label</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The integer label to stratify by. If provided, overrides <code class="docutils literal notranslate"><span class="pre">actual_label</span></code>.</p>
+</dd>
+<dt><strong>actual_label</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The categorical label to stratify by. If provided, overrides <code class="docutils literal notranslate"><span class="pre">class_label</span></code>.</p>
+</dd>
+<dt><strong>label_key</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The column name in <code class="docutils literal notranslate"><span class="pre">adata.obs</span></code> to use for stratification. If not provided, uses the dataset’s default <code class="docutils literal notranslate"><span class="pre">label_key</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">scdynomics.Multimodal_Corpus</span></code></dt><dd><p>An instance of  <code class="docutils literal notranslate"><span class="pre">Multimodal_Corpus</span></code> containing only the samples corresponding to the specified label.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="scdynomics.utils.data.Repr_Corpus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.</span></span><span class="sig-name descname"><span class="pre">Repr_Corpus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.Repr_Corpus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="scdynomics.utils.data.corpus.html#scdynomics.utils.data.corpus.Multimodal_Corpus" title="scdynomics.utils.data.corpus.Multimodal_Corpus"><code class="xref py py-class docutils literal notranslate"><span class="pre">Multimodal_Corpus</span></code></a></p>
+<p>Representation data corpus</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.data.Repr_Corpus.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adata_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">anndata.AnnData</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rep_key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'X_pca'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">numpy.float32</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.Repr_Corpus.__init__" title="Link to this definition"></a></dt>
+<dd><dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>adata_path</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The file path to the <code class="docutils literal notranslate"><span class="pre">.h5ad</span></code> file containing the dataset.</p>
+</dd>
+<dt><strong>adata</strong>: <code class="docutils literal notranslate"><span class="pre">ad.AnnData</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>An existing AnnData object. If provided, overrides <code class="docutils literal notranslate"><span class="pre">adata_path</span></code>.</p>
+</dd>
+<dt><strong>backed</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>If True, loads the AnnData file in backed mode to minimize memory usage.</p>
+</dd>
+<dt><strong>monomodal</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Restricts the output to a single specified modality.</p>
+</dd>
+<dt><strong>layers</strong>: <code class="docutils literal notranslate"><span class="pre">list</span></code> (default: [‘X’])</dt><dd><p>A list of layers to extract and concatenate from the AnnData object.</p>
+</dd>
+<dt><strong>label_key</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The column name in <code class="docutils literal notranslate"><span class="pre">adata.obs</span></code> containing categorical target labels for supervised tasks.</p>
+</dd>
+<dt><strong>squeeze_multimodal</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>If True, reshapes the output tensor to (1, -1, 1).</p>
+</dd>
+<dt><strong>dtype</strong>: <code class="docutils literal notranslate"><span class="pre">type</span></code> (default: <code class="docutils literal notranslate"><span class="pre">np.float32</span></code>)</dt><dd><p>The numpy data type for the returned arrays.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="scdynomics.utils.data.Tensor_Corpus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.</span></span><span class="sig-name descname"><span class="pre">Tensor_Corpus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.Tensor_Corpus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></p>
+<p>Dummy dataset for tensor data</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.data.Tensor_Corpus.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.utils.data.Dataset</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.Tensor_Corpus.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.data.Tensor_Corpus.get_class_distribution">
+<span class="sig-name descname"><span class="pre">get_class_distribution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">translate_label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.Tensor_Corpus.get_class_distribution" title="Link to this definition"></a></dt>
+<dd><p>Get the class distribution</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.data.Tensor_Corpus.stratify">
+<span class="sig-name descname"><span class="pre">stratify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">class_label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.Tensor_Corpus.stratify" title="Link to this definition"></a></dt>
+<dd><p>Stratify the dataset by the label</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.kfold_random_split">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.</span></span><span class="sig-name descname"><span class="pre">kfold_random_split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_splits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stratified_test</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stratified_valid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="headerlink" href="#scdynomics.utils.data.kfold_random_split" title="Link to this definition"></a></dt>
+<dd><p>Splits the dataset into training, validation, and testing sets using K-Fold cross-validation.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>dataset</strong>: <code class="docutils literal notranslate"><span class="pre">scdynomics.Multimodal_Corpus</span></code></dt><dd><p>The input Dataset to be split.</p>
+</dd>
+<dt><strong>n_splits</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">1</span></code>)</dt><dd><p>The total number of folds for cross-validation.</p>
+</dd>
+<dt><strong>valid_fraction</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0.1</span></code>)</dt><dd><p>Fraction of the fold’s training data held out for validation.</p>
+</dd>
+<dt><strong>stratified_test</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>If True, utilizes StratifiedKFold instead of standard KFold for the test splits.</p>
+</dd>
+<dt><strong>stratified_valid</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>If True, the validation split within the fold is stratified.</p>
+</dd>
+<dt><strong>random_seed</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Random seed for reproducibility.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">tuple</span></code></dt><dd><p>A tuple of lists (train_list, valid_list, test_list) containing the respective subsets for each fold.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.random_split">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.</span></span><span class="sig-name descname"><span class="pre">random_split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stratified_test</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stratified_valid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="headerlink" href="#scdynomics.utils.data.random_split" title="Link to this definition"></a></dt>
+<dd><p>Randomly splits a dataset into training, validation, and test subsets.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>dataset</strong>: <code class="docutils literal notranslate"><span class="pre">scdynomics.Multimodal_Corpus</span></code></dt><dd><p>The input Dataset to be split.</p>
+</dd>
+<dt><strong>test_fraction</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The proportion of data allocated to the test set.</p>
+</dd>
+<dt><strong>valid_fraction</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0.1</span></code>)</dt><dd><p>The proportion of the remaining training data allocated to the validation set.</p>
+</dd>
+<dt><strong>stratified_test</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>If True, splits the test set stratifying according to the dataset’s label_key.</p>
+</dd>
+<dt><strong>stratified_valid</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>If True, splits the validation set stratifying according to the dataset’s label_key.</p>
+</dd>
+<dt><strong>random_seed</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Controls the randomness of the split for reproducibility.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">tuple</span></code></dt><dd><p>A tuple containing lists of (train_list, valid_list, test_list) representing the subset DataLoaders.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Modules</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="scdynomics.utils.data.corpus.html#module-scdynomics.utils.data.corpus" title="scdynomics.utils.data.corpus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">corpus</span></code></a></p></td>
+<td><p>Dataset corpus for scDynOmics</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="scdynomics.utils.data.reader.html#module-scdynomics.utils.data.reader" title="scdynomics.utils.data.reader"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reader</span></code></a></p></td>
+<td><p>Methods to read in data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="scdynomics.utils.data.splitter.html#module-scdynomics.utils.data.splitter" title="scdynomics.utils.data.splitter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">splitter</span></code></a></p></td>
+<td><p>Data splitter for scDynOmics datasets</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scdynomics.utils.html" class="btn btn-neutral float-left" title="scdynomics.utils" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scdynomics.utils.data.corpus.html" class="btn btn-neutral float-right" title="scdynomics.utils.data.corpus" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

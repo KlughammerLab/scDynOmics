@@ -1,0 +1,401 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scdynomics.FT_MLP_Classifier &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="scdynomics.ft_kfold_classification" href="scdynomics.ft_kfold_classification.html" />
+    <link rel="prev" title="scdynomics.FT_Masked_Tuner" href="scdynomics.FT_Masked_Tuner.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.Masked_Pretrainer.html">scdynomics.Masked_Pretrainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.bimodal_pretrain.html">scdynomics.bimodal_pretrain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Encoder.html">scdynomics.FT_Encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Masked_Tuner.html">scdynomics.FT_Masked_Tuner</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">scdynomics.FT_MLP_Classifier</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.__init__"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.cal_grad_norm"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.cal_grad_norm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.configure_optimizers"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.configure_optimizers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.explain"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.explain()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.explaining"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.explaining()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.forward"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.forward()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.get_confmat"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.get_confmat()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.get_init_embedding"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.get_init_embedding()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.predict"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.predict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.test_step"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.test_step()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.training_step"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.training_step()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.FT_MLP_Classifier.validation_step"><code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier.validation_step()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_kfold_classification.html">scdynomics.ft_kfold_classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_predict.html">scdynomics.ft_clf_predict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_explain.html">scdynomics.ft_clf_explain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.utils.html">scdynomics.utils</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+      <li class="breadcrumb-item active">scdynomics.FT_MLP_Classifier</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/generated/scdynomics.FT_MLP_Classifier.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="scdynomics-ft-mlp-classifier">
+<h1>scdynomics.FT_MLP_Classifier<a class="headerlink" href="#scdynomics-ft-mlp-classifier" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scdynomics.</span></span><span class="sig-name descname"><span class="pre">FT_MLP_Classifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">LightningModule</span></code></p>
+<p>Supervised Classification Tuner Using MLP Modules over a foundation model.</p>
+<p>Connects an underlying FT_Encoder to a flexible Multi-Layer Perceptron (MLP) 
+decision head. Integrates capabilities for robust downstream cellular classification 
+tasks and includes methods for interpretability analysis.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unfreeze_embedder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unfreeze_embedder_target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'sgt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lora_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'adapter'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shortcut_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_block_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lora_latent_dim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lora_dropout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lora_bias</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lora_activation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'relu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_reduction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'mean'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool_method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool_attn_hidden</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">32</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool_out_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_decision_layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decision_res_connect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decision_dropout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decision_hidden_dim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_classes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimizer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'adamw'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">betas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.9,</span> <span class="pre">0.98)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">momentum</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'cosine'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sch_warmpup_epochs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sch_warmpup_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sch_T_0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sch_T_mult</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_lr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps_per_epoch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record_grad_norm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.__init__" title="Link to this definition"></a></dt>
+<dd><dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>base_model</strong>: <code class="docutils literal notranslate"><span class="pre">Masked_Pretrainer</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The pre-trained foundation model containing tokens and embedding logic.</p>
+</dd>
+<dt><strong>unfreeze_embedder</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>Whether to unfreeze the initial embedding layers.</p>
+</dd>
+<dt><strong>unfreeze_embedder_target</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;sgt&quot;</span></code>)</dt><dd><p>Which sub-embedding to unfreeze: <code class="docutils literal notranslate"><span class="pre">&quot;sgt&quot;</span></code> (gene-token / position embedding),
+<code class="docutils literal notranslate"><span class="pre">&quot;val&quot;</span></code> (value-bin embedding),
+or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>.</p>
+</dd>
+<dt><strong>lora_type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;adapter&quot;</span></code>)</dt><dd><p>The PEFT architecture to apply within the FT_Encoder (“adapter”, “lora”).</p>
+</dd>
+<dt><strong>shortcut_type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Type of shortcut connection.</p>
+</dd>
+<dt><strong>pre_block_num</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Number of initial blocks configured.</p>
+</dd>
+<dt><strong>lora_latent_dim</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">512</span></code>)</dt><dd><p>The rank dimension for the PEFT matrices.</p>
+</dd>
+<dt><strong>lora_dropout</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code>)</dt><dd><p>Dropout rate for LoRA.</p>
+</dd>
+<dt><strong>lora_bias</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>Whether to enable bias training in LoRA.</p>
+</dd>
+<dt><strong>lora_activation</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">'relu'</span></code>)</dt><dd><p>Activation function for the LoRA adaptation.</p>
+</dd>
+<dt><strong>loss_reduction</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code>)</dt><dd><p>Defines the reduction method for CrossEntropyLoss.</p>
+</dd>
+<dt><strong>pool_method</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Pooling method for sequence representations.</p>
+</dd>
+<dt><strong>pool_attn_hidden</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">32</span></code>)</dt><dd><p>Internal MLP dimension for attention pooling.</p>
+</dd>
+<dt><strong>pool_out_size</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">1</span></code>)</dt><dd><p>Size of the pooled output.</p>
+</dd>
+<dt><strong>n_decision_layers</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">3</span></code>)</dt><dd><p>Total number of sequential MLP blocks in the classification head.</p>
+</dd>
+<dt><strong>decision_res_connect</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>If True, adds residual connections between internal MLP layers.</p>
+</dd>
+<dt><strong>decision_dropout</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0.1</span></code>)</dt><dd><p>Dropout rate applied within the decision layers.</p>
+</dd>
+<dt><strong>decision_hidden_dim</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">512</span></code>)</dt><dd><p>Feature dimension size of the internal decision MLP layers.</p>
+</dd>
+<dt><strong>n_classes</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">2</span></code>)</dt><dd><p>The number of output classes for the prediction task.</p>
+</dd>
+<dt><strong>optimizer</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;adamw&quot;</span></code>)</dt><dd><p>Optimizer to use for training.</p>
+</dd>
+<dt><strong>weight_decay</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0.001</span></code>)</dt><dd><p>Weight decay for the optimizer.</p>
+</dd>
+<dt><strong>betas</strong>: <code class="docutils literal notranslate"><span class="pre">tuple</span></code> (default: <code class="docutils literal notranslate"><span class="pre">(0.9,</span> <span class="pre">0.98)</span></code>)</dt><dd><p>Beta parameters for AdamW.</p>
+</dd>
+<dt><strong>momentum</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0.9</span></code>)</dt><dd><p>Momentum for optimization.</p>
+</dd>
+<dt><strong>learning_rate</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">1e-4</span></code>)</dt><dd><p>Learning rate for the optimizer.</p>
+</dd>
+<dt><strong>scheduler</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;cosine&quot;</span></code>)</dt><dd><p>Type of learning rate scheduler to use.</p>
+</dd>
+<dt><strong>sch_warmpup_epochs</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Epochs to warm up the learning rate.</p>
+</dd>
+<dt><strong>sch_warmpup_factor</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</dt><dd><p>Factor for warming up the learning rate.</p>
+</dd>
+<dt><strong>sch_T_0</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">20</span></code>)</dt><dd><p>Number of iterations for the first restart in scheduler.</p>
+</dd>
+<dt><strong>sch_T_mult</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">2</span></code>)</dt><dd><p>Multiplier for restarts in scheduler.</p>
+</dd>
+<dt><strong>min_lr</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">2e-6</span></code>)</dt><dd><p>Minimum learning rate.</p>
+</dd>
+<dt><strong>total_steps</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">1</span></code>)</dt><dd><p>Total steps for scheduling.</p>
+</dd>
+<dt><strong>steps_per_epoch</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">1</span></code>)</dt><dd><p>Steps per epoch for scheduling.</p>
+</dd>
+<dt><strong>record_grad_norm</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>If True, logs the gradient norm during training.</p>
+</dd>
+<dt><strong>kwargs</strong>: <code class="docutils literal notranslate"><span class="pre">dict</span></code></dt><dd><p>Additional optimization and scheduling arguments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.cal_grad_norm">
+<span class="sig-name descname"><span class="pre">cal_grad_norm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.cal_grad_norm" title="Link to this definition"></a></dt>
+<dd><p>Calculate the gradient norm across all model parameters.</p>
+<dl class="simple">
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">float</span></code></dt><dd><p>The scalar value of the calculated gradient norm.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.configure_optimizers">
+<span class="sig-name descname"><span class="pre">configure_optimizers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.configure_optimizers" title="Link to this definition"></a></dt>
+<dd><p>Create the optimizer and the training schedule.</p>
+<dl class="simple">
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">dict</span></code></dt><dd><p>A dictionary containing the optimizer and scheduler configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.explain">
+<span class="sig-name descname"><span class="pre">explain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exp_batch_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'top'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_dataloader_workers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'cuda'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'medium'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">explain_method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'gausslegendre'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">explain_step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.explain" title="Link to this definition"></a></dt>
+<dd><p>Explain a binary classifier model.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>dataset</strong>: <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The evaluation dataset used for explanation.</p>
+</dd>
+<dt><strong>exp_batch_size</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">5</span></code>)</dt><dd><p>Batch size to use during explanation inference.</p>
+</dd>
+<dt><strong>sample_limit</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Maximum number of samples to evaluate per class.</p>
+</dd>
+<dt><strong>sample_method</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">'top'</span></code>)</dt><dd><p>Method used to subsample the dataset for explanation.</p>
+</dd>
+<dt><strong>n_dataloader_workers</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">10</span></code>)</dt><dd><p>Number of workers used in the explanation DataLoader.</p>
+</dd>
+<dt><strong>device</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;cuda&quot;</span></code>)</dt><dd><p>The computing device to utilize.</p>
+</dd>
+<dt><strong>precision</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;medium&quot;</span></code>)</dt><dd><p>Tensor precision setting.</p>
+</dd>
+<dt><strong>explain_method</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">'gausslegendre'</span></code>)</dt><dd><p>The approximation method for Integrated Gradients.</p>
+</dd>
+<dt><strong>explain_step</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">50</span></code>)</dt><dd><p>The number of steps used in the IG approximation.</p>
+</dd>
+<dt><strong>verbose</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>If True, prints progress and duration logs.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">pd.DataFrame</span></code></dt><dd><p>A Pandas DataFrame containing the calculated feature attribution scores and standard deviations per class, indexed by features.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.explaining">
+<span class="sig-name descname"><span class="pre">explaining</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.explaining" title="Link to this definition"></a></dt>
+<dd><p>Set model to explaining mode.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>mode</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>If True, activates explaining mode and unfreezes the base model.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.forward" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.get_confmat">
+<span class="sig-name descname"><span class="pre">get_confmat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataloader</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.get_confmat" title="Link to this definition"></a></dt>
+<dd><p>Make a confusion matrix based on the given dataloader.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>dataloader</strong>: <code class="docutils literal notranslate"><span class="pre">DataLoader</span></code></dt><dd><p>The PyTorch DataLoader providing the evaluation samples.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">ConfusionMatrix</span></code></dt><dd><p>A torchmetrics ConfusionMatrix object populated with the predictions against true labels.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.get_init_embedding">
+<span class="sig-name descname"><span class="pre">get_init_embedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.get_init_embedding" title="Link to this definition"></a></dt>
+<dd><p>Retrieve the initial token embeddings prior to processing through the encoder.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>x</strong>: <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code></dt><dd><p>The input tensor to embed.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code></dt><dd><p>The detached embedded tensor.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_np</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.predict" title="Link to this definition"></a></dt>
+<dd><p>Predict the class probabilities of the input data.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>x</strong>: <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code></dt><dd><p>Input data tensor.</p>
+</dd>
+<dt><strong>y</strong>: <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>True labels (unused in prediction, kept for API compatibility).</p>
+</dd>
+<dt><strong>return_np</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>If True, returns a numpy array instead of a PyTorch tensor.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">np.ndarray</span></code> or <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code></dt><dd><p>The softmax normalized prediction probabilities.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.test_step">
+<span class="sig-name descname"><span class="pre">test_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">batch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.test_step" title="Link to this definition"></a></dt>
+<dd><p>Testing loop logic.
+Metrics: loss, accuracy, f1, auroc</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>batch</strong>: <code class="docutils literal notranslate"><span class="pre">tuple</span></code></dt><dd><p>A tuple containing (x, y).</p>
+</dd>
+<dt><strong>batch_idx</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The index of the current batch.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.training_step">
+<span class="sig-name descname"><span class="pre">training_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">batch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.training_step" title="Link to this definition"></a></dt>
+<dd><p>Defines the training loop logic.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>batch</strong>: <code class="docutils literal notranslate"><span class="pre">tuple</span></code></dt><dd><p>A tuple containing (x, y) where x is the input data and y is the target labels.</p>
+</dd>
+<dt><strong>batch_idx</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The index of the current batch.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code></dt><dd><p>The computed CrossEntropy loss for the batch.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.FT_MLP_Classifier.validation_step">
+<span class="sig-name descname"><span class="pre">validation_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">batch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.FT_MLP_Classifier.validation_step" title="Link to this definition"></a></dt>
+<dd><p>Validation loop logic.
+Metrics: loss, accuracy, f1, auroc</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>batch</strong>: <code class="docutils literal notranslate"><span class="pre">tuple</span></code></dt><dd><p>A tuple containing (x, y).</p>
+</dd>
+<dt><strong>batch_idx</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The index of the current batch.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scdynomics.FT_Masked_Tuner.html" class="btn btn-neutral float-left" title="scdynomics.FT_Masked_Tuner" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scdynomics.ft_kfold_classification.html" class="btn btn-neutral float-right" title="scdynomics.ft_kfold_classification" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

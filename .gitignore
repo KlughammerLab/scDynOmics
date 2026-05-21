@@ -1,0 +1,10 @@
+*.pyc
+*ckpt
+*.err
+logs/*
+*.log
+*pycache*
+*.ckpt
+*/hparams.yaml
+build/
+*.egg-info

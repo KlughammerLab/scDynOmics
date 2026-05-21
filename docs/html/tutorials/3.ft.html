@@ -1,0 +1,759 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fine-Tuning the Foundation Model &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API Reference" href="../api.html" />
+    <link rel="prev" title="Pretraining" href="2.pt.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../examples.html">Examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="0.make_ref.html">Building Genome Reference Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.pp_adata.html">Preprocessing Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.pt.html">Pretraining</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Fine-Tuning the Foundation Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#0.-Configuration">0. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#1.-Summarized-Pipeline-Execution">1. Summarized Pipeline Execution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#2.-Detailed-Step-by-Step-Breakdown">2. Detailed Step-by-Step Breakdown</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#2.1-Data-Preprocessing">2.1 Data Preprocessing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#2.2-Model-Initialization">2.2 Model Initialization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#2.3-Trainer-Setup-&amp;-Execution">2.3 Trainer Setup &amp; Execution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#2.4-Test-Set-Evaluation">2.4 Test Set Evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#3.-Apply-Fine-Tuned-Classifier-for-Prediction">3. Apply Fine-Tuned Classifier for Prediction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#4.-Explain-Fine-Tuned-Classifier">4. Explain Fine-Tuned Classifier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#4.-TensorBoard-Visualization">4. TensorBoard Visualization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#5.-Cleanup">5. Cleanup</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../examples.html">Tutorials and Examples</a></li>
+      <li class="breadcrumb-item active">Fine-Tuning the Foundation Model</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/3.ft.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Fine-Tuning-the-Foundation-Model">
+<h1>Fine-Tuning the Foundation Model<a class="headerlink" href="#Fine-Tuning-the-Foundation-Model" title="Link to this heading"></a></h1>
+<p>In this tutorial, we will take the pretrained model from the previous tutorial and fine-tune it for a downstream classification task. This process demonstrates how to adapt the general model to specialized classification type problems.</p>
+<p>The associated automated script for this process is available in the scDynOmics repository under <code class="docutils literal notranslate"><span class="pre">scripts/clf.ft.py</span></code>.</p>
+<hr class="docutils" />
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span><span class="o">,</span><span class="w"> </span><span class="nn">hdf5plugin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pytorch_lightning</span><span class="w"> </span><span class="kn">import</span> <span class="n">Trainer</span><span class="p">,</span> <span class="n">seed_everything</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scdynomics.utils.json</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">JSON</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scdynomics.utils.trainer</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">set_accelerator</span><span class="p">,</span>
+    <span class="n">cal_accum_grad_batches</span><span class="p">,</span>
+    <span class="n">make_callbacks</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scdynomics</span><span class="w"> </span><span class="kn">import</span> <span class="n">FT_MLP_Classifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scdynomics.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Multimodal_Corpus</span><span class="p">,</span> <span class="n">random_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scdynomics.ft.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_pretrainer</span><span class="p">,</span> <span class="n">set_layers_and_embed_mod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scdynomics</span><span class="w"> </span><span class="kn">import</span> <span class="n">ft_kfold_classification</span><span class="p">,</span> <span class="n">ft_clf_predict</span><span class="p">,</span> <span class="n">ft_clf_explain</span>
+</pre></div>
+</div>
+</div>
+<section id="0.-Configuration">
+<h2>0. Configuration<a class="headerlink" href="#0.-Configuration" title="Link to this heading"></a></h2>
+<p>First, define the paths for the downstream query dataset, the pretrained foundation model checkpoint, and hyperparameters. For this tutorial, we default to using the checkpoint generated during the pretraining tutorial.</p>
+<hr class="docutils" />
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># File paths</span>
+<span class="n">clf_adata_path</span> <span class="o">=</span> <span class="s2">&quot;../../data/sample/Tbx6WT.h5ad&quot;</span> <span class="c1"># example data included in the scDynOmics github repository relative to this notebook</span>
+<span class="n">config_path</span> <span class="o">=</span> <span class="s2">&quot;../../data/config/tiny.adapter.clf.json&quot;</span> <span class="c1"># for production, also create a modified config file, especially with higher value than 1 for trainer_hparams-&gt;max_epochs</span>
+<span class="n">token_dict_path</span> <span class="o">=</span> <span class="s2">&quot;../../data/gene_dict/token_dict.json.gz&quot;</span>
+<span class="n">default_root_dir</span> <span class="o">=</span> <span class="s2">&quot;logs/&quot;</span>
+
+<span class="c1"># If the PT ckpt is saved from the pretraining tutorial</span>
+<span class="n">base_model_ckpt</span> <span class="o">=</span> <span class="s2">&quot;logs/lightning_logs/version_0/checkpoints/last.ckpt&quot;</span>
+<span class="c1"># # For randomly initialized model, set to None</span>
+<span class="c1"># base_model_ckpt = None</span>
+
+<span class="c1"># Just using the GEX modality for classification</span>
+<span class="n">mod1_layer</span> <span class="o">=</span> <span class="s2">&quot;X&quot;</span>
+<span class="n">mod2_layer</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">obs_label</span> <span class="o">=</span> <span class="s2">&quot;cell_state&quot;</span>
+
+<span class="c1"># HVG selection parameters</span>
+<span class="n">nHVGs</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">hvg_flavor</span> <span class="o">=</span> <span class="s2">&quot;seurat&quot;</span>
+
+<span class="c1"># Training parameters</span>
+<span class="n">valid_fraction</span> <span class="o">=</span> <span class="mf">0.1</span>
+<span class="n">test_fraction</span> <span class="o">=</span> <span class="mf">0.2</span>
+<span class="n">stratify_test</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">stratify_valid</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">dataloader_worker</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">seed</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">accelerator</span> <span class="o">=</span> <span class="s2">&quot;cpu&quot;</span>
+
+<span class="c1"># Apply seed</span>
+<span class="n">seed_everything</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">set_float32_matmul_precision</span><span class="p">(</span><span class="s2">&quot;medium&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Seed set to 42
+</pre></div></div>
+</div>
+</section>
+<section id="1.-Summarized-Pipeline-Execution">
+<h2>1. Summarized Pipeline Execution<a class="headerlink" href="#1.-Summarized-Pipeline-Execution" title="Link to this heading"></a></h2>
+<p>The entire fine-tuning process, including data splitting, base model loading, and classification, can be executed using the high-level :func:<code class="docutils literal notranslate"><span class="pre">scdynomics.ft_kfold_classification</span></code> pipeline function. This provides a unified interface for downstream adaptation.</p>
+<hr class="docutils" />
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run k-fold classification</span>
+<span class="n">trainer</span><span class="p">,</span> <span class="n">pretrainer</span><span class="p">,</span> <span class="n">classifier</span><span class="p">,</span> <span class="n">clf_data</span> <span class="o">=</span> <span class="n">ft_kfold_classification</span><span class="p">(</span>
+    <span class="n">config_path</span><span class="o">=</span><span class="n">config_path</span><span class="p">,</span>
+    <span class="n">clf_adata_path</span><span class="o">=</span><span class="n">clf_adata_path</span><span class="p">,</span>
+    <span class="n">hvg_selection_mod</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="c1"># that automatically uses X. Specify it if not using X</span>
+    <span class="n">nHVGs</span><span class="o">=</span><span class="n">nHVGs</span><span class="p">,</span>
+    <span class="n">hvg_flavor</span><span class="o">=</span><span class="n">hvg_flavor</span><span class="p">,</span>
+    <span class="n">mod1_layer</span><span class="o">=</span><span class="n">mod1_layer</span><span class="p">,</span>
+    <span class="n">mod2_layer</span><span class="o">=</span><span class="n">mod2_layer</span><span class="p">,</span>
+    <span class="n">obs_label</span><span class="o">=</span><span class="n">obs_label</span><span class="p">,</span>
+    <span class="n">n_folds</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="c1"># Just one train/valid/test split, set to &gt;1 for k-fold CV</span>
+    <span class="n">valid_fraction</span><span class="o">=</span><span class="n">valid_fraction</span><span class="p">,</span>
+    <span class="n">test_fraction</span><span class="o">=</span><span class="n">test_fraction</span><span class="p">,</span>
+    <span class="n">stratify_test</span><span class="o">=</span><span class="n">stratify_test</span><span class="p">,</span>
+    <span class="n">stratify_valid</span><span class="o">=</span><span class="n">stratify_valid</span><span class="p">,</span>
+    <span class="n">dataloader_worker</span><span class="o">=</span><span class="n">dataloader_worker</span><span class="p">,</span>
+    <span class="n">base_model_ckpt</span><span class="o">=</span><span class="n">base_model_ckpt</span><span class="p">,</span>
+    <span class="n">tuned_model_ckpt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">test_ckpt</span><span class="o">=</span><span class="s2">&quot;best&quot;</span><span class="p">,</span>
+    <span class="n">token_dict_path</span><span class="o">=</span><span class="n">token_dict_path</span><span class="p">,</span>
+    <span class="n">default_root_dir</span><span class="o">=</span><span class="n">default_root_dir</span><span class="p">,</span>
+    <span class="n">save_callback_metrics</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">save_label_dict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+    <span class="n">accelerator</span><span class="o">=</span><span class="n">accelerator</span><span class="p">,</span>
+    <span class="n">ndevices</span><span class="o">=</span><span class="mi">1</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Seed set to 42
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Loaded pretrainer model
+Keep modalities: [0]
+Keep genes: 101; with 12 TFs
+Performing single train-test split
+Fold 1/1
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/usr/lib/python3.11/site-packages/lightning_fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python /usr/lib/python3 ...
+GPU available: True (cuda), used: False
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/usr/lib/python3.11/site-packages/pytorch_lightning/trainer/setup.py:177: GPU available but not used. You can set it by doing `Trainer(accelerator=&#39;gpu&#39;)`.
+
+  | Name       | Type               | Params | Mode
+----------------------------------------------------------
+0 | ft_encoder | FT_Encoder         | 5.4 M  | train
+1 | decision   | Sequential         | 13.6 K | train
+2 | criterion  | CrossEntropyLoss   | 0      | train
+3 | accuracy   | MulticlassAccuracy | 0      | train
+4 | f1         | MulticlassF1Score  | 0      | train
+5 | auroc      | MulticlassAUROC    | 0      | train
+----------------------------------------------------------
+2.2 M     Trainable params
+3.2 M     Non-trainable params
+5.4 M     Total params
+21.762    Total estimated model params size (MB)
+294       Modules in train mode
+0         Modules in eval mode
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Initializing new FT model
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+`Trainer.fit` stopped: `max_epochs=1` reached.
+Restoring states from the checkpoint path at logs/fold_1/lightning_logs/version_0/checkpoints/epoch=0-step=34.ckpt
+Loaded model weights from the checkpoint at logs/fold_1/lightning_logs/version_0/checkpoints/epoch=0-step=34.ckpt
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Testing the model
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/usr/lib/python3.11/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: No negative samples in targets, false positive value should be meaningless. Returning zero tensor in false positive score
+  warnings.warn(*args, **kwargs)  # noqa: B028
+/usr/lib/python3.11/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: No positive samples in targets, true positive value should be meaningless. Returning zero tensor in true positive score
+  warnings.warn(*args, **kwargs)  # noqa: B028
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃<span style="font-weight: bold">        Test metric        </span>┃<span style="font-weight: bold">       DataLoader 0        </span>┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│<span style="color: #008080; text-decoration-color: #008080">       test.accuracy       </span>│<span style="color: #800080; text-decoration-color: #800080">    0.5526315569877625     </span>│
+│<span style="color: #008080; text-decoration-color: #008080">        test.auroc         </span>│<span style="color: #800080; text-decoration-color: #800080">    0.4736842215061188     </span>│
+│<span style="color: #008080; text-decoration-color: #008080">          test.f1          </span>│<span style="color: #800080; text-decoration-color: #800080">    0.38847118616104126    </span>│
+│<span style="color: #008080; text-decoration-color: #008080">         test.loss         </span>│<span style="color: #800080; text-decoration-color: #800080">    0.7271869778633118     </span>│
+└───────────────────────────┴───────────────────────────┘
+</pre></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Fold 1/1 done
+Fold 1 metrics: {&#39;train.loss&#39;: 0.5477855205535889, &#39;train.grad_norm&#39;: 1.4536314010620117, &#39;vali.loss&#39;: 0.7176894545555115, &#39;vali.accuracy&#39;: 0.5625, &#39;vali.f1&#39;: 0.34761905670166016, &#39;vali.auroc&#39;: 0.6041666269302368, &#39;test.loss&#39;: 0.7271869778633118, &#39;test.accuracy&#39;: 0.5526315569877625, &#39;test.f1&#39;: 0.38847118616104126, &#39;test.auroc&#39;: 0.4736842215061188}
+</pre></div></div>
+</div>
+</section>
+<section id="2.-Detailed-Step-by-Step-Breakdown">
+<h2>2. Detailed Step-by-Step Breakdown<a class="headerlink" href="#2.-Detailed-Step-by-Step-Breakdown" title="Link to this heading"></a></h2>
+<p>Below, we deconstruct the :func:<code class="docutils literal notranslate"><span class="pre">scdynomics.ft_kfold_classification</span></code> pipeline to explore the individual steps involved in data preprocessing, model initialization, and fine-tuning execution.</p>
+<hr class="docutils" />
+<section id="2.1-Data-Preprocessing">
+<h3>2.1 Data Preprocessing<a class="headerlink" href="#2.1-Data-Preprocessing" title="Link to this heading"></a></h3>
+<p>Load the query dataset meant for fine-tuning. We expect the target labels for the classification task (e.g., cell types or states) to be stored within the <code class="docutils literal notranslate"><span class="pre">.obs</span></code> attribute of the AnnData object.</p>
+<section id="2.1.1-Highly-Variable-Gene-(HVG)-Selection">
+<h4>2.1.1 Highly Variable Gene (HVG) Selection<a class="headerlink" href="#2.1.1-Highly-Variable-Gene-(HVG)-Selection" title="Link to this heading"></a></h4>
+<p><em>(Optional)</em> We can subset the dataset to highly variable genes to reduce dimensionality and focus the classifier on the most informative features.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">adata</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="n">clf_adata_path</span><span class="p">)</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">highly_variable_genes</span><span class="p">(</span>
+    <span class="n">adata</span><span class="p">,</span>
+    <span class="n">n_top_genes</span><span class="o">=</span><span class="n">nHVGs</span><span class="p">,</span>
+    <span class="n">subset</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">flavor</span><span class="o">=</span> <span class="n">hvg_flavor</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="2.1.2-Load-Pretrained-Model-and-Align-Feature-Space">
+<h4>2.1.2 Load Pretrained Model and Align Feature Space<a class="headerlink" href="#2.1.2-Load-Pretrained-Model-and-Align-Feature-Space" title="Link to this heading"></a></h4>
+<p>Here, we load the :class:<code class="docutils literal notranslate"><span class="pre">scdynomics.Masked_Pretrainer</span></code> base model and automatically align its feature space (token embeddings) with the query dataset using the :func:<code class="docutils literal notranslate"><span class="pre">scdynomics.ft.pipeline.set_pretrainer</span></code> utility.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set the layers</span>
+<span class="n">layers</span><span class="p">,</span> <span class="n">embed_mod</span> <span class="o">=</span> <span class="n">set_layers_and_embed_mod</span><span class="p">(</span><span class="n">mod1_layer</span><span class="p">,</span> <span class="n">mod2_layer</span><span class="p">)</span>
+
+<span class="c1"># Load the pretrained base model and the corresponding data corpus for classification</span>
+<span class="n">pretrainer</span><span class="p">,</span> <span class="n">clf_data</span> <span class="o">=</span> <span class="n">set_pretrainer</span><span class="p">(</span>
+    <span class="n">clf_data</span> <span class="o">=</span> <span class="n">Multimodal_Corpus</span><span class="p">(</span>
+        <span class="n">adata</span> <span class="o">=</span> <span class="n">adata</span><span class="p">,</span>
+        <span class="n">label_key</span> <span class="o">=</span> <span class="n">obs_label</span><span class="p">,</span>
+        <span class="n">layers</span> <span class="o">=</span> <span class="n">layers</span><span class="p">,</span>
+        <span class="n">backed</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">embed_mod</span> <span class="o">=</span> <span class="n">embed_mod</span><span class="p">,</span>
+    <span class="n">base_model_ckpt</span> <span class="o">=</span> <span class="n">base_model_ckpt</span><span class="p">,</span>
+    <span class="n">token_dict_path</span> <span class="o">=</span> <span class="n">token_dict_path</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Loaded pretrainer model
+Keep modalities: [0]
+Keep genes: 101; with 12 TFs
+</pre></div></div>
+</div>
+</section>
+<section id="2.1.3-Dataset-Splitting-and-Dataloader-Initialization">
+<h4>2.1.3 Dataset Splitting and Dataloader Initialization<a class="headerlink" href="#2.1.3-Dataset-Splitting-and-Dataloader-Initialization" title="Link to this heading"></a></h4>
+<p>We partition the aligned corpus into training, validation, and test sets. These are then wrapped in PyTorch :class:<code class="docutils literal notranslate"><span class="pre">torch.utils.data.DataLoader</span></code> objects for efficient batch processing.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load the config file</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">JSON</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">config_path</span><span class="p">)</span>
+<span class="n">dl_hparams</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">&quot;dataloader_hparams&quot;</span><span class="p">]</span>
+
+<span class="c1"># Split train and test data</span>
+<span class="n">train_list</span><span class="p">,</span> <span class="n">valid_list</span><span class="p">,</span> <span class="n">test_list</span> <span class="o">=</span> <span class="n">random_split</span><span class="p">(</span>
+    <span class="n">clf_data</span><span class="p">,</span>
+    <span class="n">test_fraction</span><span class="o">=</span><span class="n">test_fraction</span><span class="p">,</span>
+    <span class="n">valid_fraction</span><span class="o">=</span><span class="n">valid_fraction</span><span class="p">,</span>
+    <span class="n">stratified_test</span><span class="o">=</span><span class="n">stratify_test</span><span class="p">,</span>
+    <span class="n">stratified_valid</span><span class="o">=</span><span class="n">stratify_valid</span><span class="p">,</span>
+    <span class="n">random_seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Create dataloaders</span>
+<span class="n">train_data</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span>
+    <span class="n">train_list</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="n">num_workers</span> <span class="o">=</span> <span class="n">dataloader_worker</span><span class="p">,</span>
+    <span class="n">batch_size</span> <span class="o">=</span> <span class="n">dl_hparams</span><span class="p">[</span><span class="s2">&quot;batch_per_device&quot;</span><span class="p">],</span>
+    <span class="n">shuffle</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="p">)</span>
+<span class="n">val_data</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span>
+    <span class="n">valid_list</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="n">num_workers</span> <span class="o">=</span> <span class="n">dataloader_worker</span><span class="p">,</span>
+    <span class="n">batch_size</span> <span class="o">=</span> <span class="n">dl_hparams</span><span class="p">[</span><span class="s2">&quot;batch_per_device&quot;</span><span class="p">],</span>
+    <span class="n">shuffle</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="k">if</span> <span class="n">valid_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+<span class="n">test_data</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span>
+    <span class="n">test_list</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="n">num_workers</span> <span class="o">=</span> <span class="n">dataloader_worker</span><span class="p">,</span>
+    <span class="n">batch_size</span> <span class="o">=</span> <span class="n">dl_hparams</span><span class="p">[</span><span class="s2">&quot;batch_per_device&quot;</span><span class="p">],</span>
+    <span class="n">shuffle</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="k">if</span> <span class="n">test_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="2.2-Model-Initialization">
+<h3>2.2 Model Initialization<a class="headerlink" href="#2.2-Model-Initialization" title="Link to this heading"></a></h3>
+<p>We initialize the :class:<code class="docutils literal notranslate"><span class="pre">scdynomics.FT_MLP_Classifier</span></code>. This downstream module encapsulates our pretrained base model, freezing its core weights while injecting Adapter modules for parameter efficient fine-tuning and appending an adaptable Multi-Layer Perceptron (MLP) head for classification.</p>
+<hr class="docutils" />
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">classifier</span> <span class="o">=</span> <span class="n">FT_MLP_Classifier</span><span class="p">(</span>
+    <span class="n">base_model</span> <span class="o">=</span> <span class="n">pretrainer</span><span class="p">,</span>
+    <span class="n">n_classes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">clf_data</span><span class="o">.</span><span class="n">label_dict</span><span class="p">),</span>
+    <span class="n">steps_per_epoch</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">train_data</span><span class="p">),</span>
+    <span class="o">**</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;classifier_hparams&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="2.3-Trainer-Setup-&amp;-Execution">
+<h3>2.3 Trainer Setup &amp; Execution<a class="headerlink" href="#2.3-Trainer-Setup-&-Execution" title="Link to this heading"></a></h3>
+<p>We configure the PyTorch Lightning :class:<code class="docutils literal notranslate"><span class="pre">lightning.pytorch.Trainer</span></code> and invoke the <code class="docutils literal notranslate"><span class="pre">.fit()</span></code> method to begin the supervised fine-tuning process on the downstream task.</p>
+<hr class="docutils" />
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Init the Trainer object</span>
+<span class="n">trainer</span> <span class="o">=</span> <span class="n">Trainer</span><span class="p">(</span>
+    <span class="n">devices</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">accelerator</span> <span class="o">=</span> <span class="n">accelerator</span><span class="p">,</span>
+    <span class="n">default_root_dir</span> <span class="o">=</span> <span class="n">default_root_dir</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;fold_1/&quot;</span><span class="p">,</span>
+    <span class="n">accumulate_grad_batches</span> <span class="o">=</span> <span class="n">cal_accum_grad_batches</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">callbacks</span> <span class="o">=</span> <span class="n">make_callbacks</span><span class="p">(</span><span class="n">config</span><span class="p">),</span>
+    <span class="o">**</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;trainer_hparams&quot;</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="c1"># Train the model</span>
+<span class="n">trainer</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">classifier</span><span class="p">,</span>
+    <span class="n">train_dataloaders</span><span class="o">=</span><span class="n">train_data</span><span class="p">,</span>
+    <span class="n">val_dataloaders</span><span class="o">=</span><span class="n">val_data</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Get the callback metrics</span>
+<span class="n">callback_metrics</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">trainer</span><span class="o">.</span><span class="n">callback_metrics</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/usr/lib/python3.11/site-packages/lightning_fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python /usr/lib/python3 ...
+GPU available: True (cuda), used: False
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/usr/lib/python3.11/site-packages/pytorch_lightning/trainer/setup.py:177: GPU available but not used. You can set it by doing `Trainer(accelerator=&#39;gpu&#39;)`.
+
+  | Name       | Type               | Params | Mode
+----------------------------------------------------------
+0 | ft_encoder | FT_Encoder         | 5.4 M  | train
+1 | decision   | Sequential         | 13.6 K | train
+2 | criterion  | CrossEntropyLoss   | 0      | train
+3 | accuracy   | MulticlassAccuracy | 0      | train
+4 | f1         | MulticlassF1Score  | 0      | train
+5 | auroc      | MulticlassAUROC    | 0      | train
+----------------------------------------------------------
+2.2 M     Trainable params
+3.2 M     Non-trainable params
+5.4 M     Total params
+21.762    Total estimated model params size (MB)
+294       Modules in train mode
+0         Modules in eval mode
+`Trainer.fit` stopped: `max_epochs=1` reached.
+</pre></div></div>
+</div>
+</section>
+<section id="2.4-Test-Set-Evaluation">
+<h3>2.4 Test Set Evaluation<a class="headerlink" href="#2.4-Test-Set-Evaluation" title="Link to this heading"></a></h3>
+<p>After training, we evaluate the best model checkpoint against the held-out test set to calculate the final accuracy, F1 score, and AUROC metrics.</p>
+<hr class="docutils" />
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># test the model</span>
+<span class="n">trainer</span><span class="o">.</span><span class="n">test</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">classifier</span><span class="p">,</span>
+    <span class="n">dataloaders</span><span class="o">=</span><span class="n">test_data</span><span class="p">,</span>
+    <span class="n">ckpt_path</span><span class="o">=</span><span class="s2">&quot;best&quot;</span>
+<span class="p">)</span>
+
+<span class="c1"># Get the callback metrics</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">trainer</span><span class="o">.</span><span class="n">callback_metrics</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">callback_metrics</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;callback_metrics: </span><span class="si">{</span><span class="n">callback_metrics</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Restoring states from the checkpoint path at logs/fold_1/lightning_logs/version_0/checkpoints/epoch=0-step=34.ckpt
+Loaded model weights from the checkpoint at logs/fold_1/lightning_logs/version_0/checkpoints/epoch=0-step=34.ckpt
+/usr/lib/python3.11/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: No negative samples in targets, false positive value should be meaningless. Returning zero tensor in false positive score
+  warnings.warn(*args, **kwargs)  # noqa: B028
+/usr/lib/python3.11/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: No positive samples in targets, true positive value should be meaningless. Returning zero tensor in true positive score
+  warnings.warn(*args, **kwargs)  # noqa: B028
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃<span style="font-weight: bold">        Test metric        </span>┃<span style="font-weight: bold">       DataLoader 0        </span>┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│<span style="color: #008080; text-decoration-color: #008080">       test.accuracy       </span>│<span style="color: #800080; text-decoration-color: #800080">    0.5526315569877625     </span>│
+│<span style="color: #008080; text-decoration-color: #008080">        test.auroc         </span>│<span style="color: #800080; text-decoration-color: #800080">    0.3815789520740509     </span>│
+│<span style="color: #008080; text-decoration-color: #008080">          test.f1          </span>│<span style="color: #800080; text-decoration-color: #800080">    0.38847118616104126    </span>│
+│<span style="color: #008080; text-decoration-color: #008080">         test.loss         </span>│<span style="color: #800080; text-decoration-color: #800080">    0.6895833015441895     </span>│
+└───────────────────────────┴───────────────────────────┘
+</pre></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+callback_metrics: {&#39;train.loss&#39;: 0.9454113245010376, &#39;train.grad_norm&#39;: 1.589394211769104, &#39;vali.loss&#39;: 0.6885690093040466, &#39;vali.accuracy&#39;: 0.5625, &#39;vali.f1&#39;: 0.34761905670166016, &#39;vali.auroc&#39;: 0.375, &#39;test.loss&#39;: 0.6895833015441895, &#39;test.accuracy&#39;: 0.5526315569877625, &#39;test.f1&#39;: 0.38847118616104126, &#39;test.auroc&#39;: 0.3815789520740509}
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="3.-Apply-Fine-Tuned-Classifier-for-Prediction">
+<h2>3. Apply Fine-Tuned Classifier for Prediction<a class="headerlink" href="#3.-Apply-Fine-Tuned-Classifier-for-Prediction" title="Link to this heading"></a></h2>
+<p>Once fine-tuned, the classifier can be used to predict labels for new cells. The :func:<code class="docutils literal notranslate"><span class="pre">scdynomics.ft_clf_predict</span></code> function automates the inference process and generates a classification report if true labels are provided.</p>
+<p>The associated automated script is available in the scDynOmics repository under <code class="docutils literal notranslate"><span class="pre">scripts/clf.predict.py</span></code>.</p>
+<hr class="docutils" />
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set the paths</span>
+<span class="n">label_dict_path</span> <span class="o">=</span> <span class="n">default_root_dir</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;label_dict.json&quot;</span>
+<span class="n">tuned_model_ckpt</span> <span class="o">=</span> <span class="n">default_root_dir</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;fold_1/lightning_logs/version_0/checkpoints/epoch=0-step=34.ckpt&quot;</span>
+
+<span class="c1"># Run prediction</span>
+<span class="n">all_preds</span><span class="p">,</span> <span class="n">clf_report</span> <span class="o">=</span> <span class="n">ft_clf_predict</span><span class="p">(</span>
+    <span class="n">clf_adata</span><span class="o">=</span><span class="n">clf_data</span><span class="o">.</span><span class="n">adata</span><span class="p">,</span> <span class="c1"># Directly use the adata since it&#39;s already preprocessed and aligned</span>
+    <span class="n">mod1_layer</span><span class="o">=</span><span class="n">mod1_layer</span><span class="p">,</span>
+    <span class="n">mod2_layer</span><span class="o">=</span><span class="n">mod2_layer</span><span class="p">,</span>
+    <span class="n">obs_label</span><span class="o">=</span><span class="n">obs_label</span><span class="p">,</span>
+    <span class="n">label_dict_path</span><span class="o">=</span><span class="n">label_dict_path</span><span class="p">,</span>
+    <span class="n">token_dict_path</span><span class="o">=</span><span class="n">token_dict_path</span><span class="p">,</span>
+    <span class="n">base_model_ckpt</span><span class="o">=</span><span class="n">base_model_ckpt</span><span class="p">,</span>
+    <span class="n">tuned_model_ckpt</span><span class="o">=</span><span class="n">tuned_model_ckpt</span><span class="p">,</span>
+    <span class="n">outpath</span><span class="o">=</span> <span class="n">default_root_dir</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;preds.json&quot;</span><span class="p">,</span>
+    <span class="n">accelerator</span> <span class="o">=</span> <span class="n">accelerator</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Seed set to 42
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Loaded pretrainer model
+Keep modalities: [0]
+Keep genes: 101; with 12 TFs
+Predictions saved to logs/preds.json
+Classification report saved to logs/preds.report.json
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/usr/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1833: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f&#34;{metric.capitalize()} is&#34;, result.shape[0])
+/usr/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1833: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f&#34;{metric.capitalize()} is&#34;, result.shape[0])
+/usr/lib/python3.11/site-packages/sklearn/metrics/_classification.py:1833: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f&#34;{metric.capitalize()} is&#34;, result.shape[0])
+</pre></div></div>
+</div>
+</section>
+<section id="4.-Explain-Fine-Tuned-Classifier">
+<h2>4. Explain Fine-Tuned Classifier<a class="headerlink" href="#4.-Explain-Fine-Tuned-Classifier" title="Link to this heading"></a></h2>
+<p>To ensure interpretability, scDynOmics includes an explanation module utilizing Integrated Gradients. This allows us to quantify the contribution of individual features (genes) to the model’s decisions.</p>
+<p>The associated automated script is available in the scDynOmics repository under <code class="docutils literal notranslate"><span class="pre">scripts/clf.explain.py</span></code>.</p>
+<hr class="docutils" />
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Explanation settings</span>
+<span class="n">explain_sample_limit</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">sample_method</span> <span class="o">=</span> <span class="s1">&#39;top&#39;</span>
+<span class="n">explain_batch_size</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">explain_step</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="c1"># Run the explanation</span>
+<span class="n">explain_result</span> <span class="o">=</span> <span class="n">ft_clf_explain</span><span class="p">(</span>
+    <span class="n">clf_adata</span> <span class="o">=</span> <span class="n">clf_data</span><span class="o">.</span><span class="n">adata</span><span class="p">,</span> <span class="c1"># Directly use the adata since it&#39;s already preprocessed and aligned</span>
+    <span class="n">mod1_layer</span> <span class="o">=</span> <span class="n">mod1_layer</span><span class="p">,</span>
+    <span class="n">mod2_layer</span> <span class="o">=</span> <span class="n">mod2_layer</span><span class="p">,</span>
+    <span class="n">dataloader_worker</span> <span class="o">=</span> <span class="n">dataloader_worker</span><span class="p">,</span>
+    <span class="n">token_dict_path</span> <span class="o">=</span> <span class="n">token_dict_path</span><span class="p">,</span>
+    <span class="n">base_model_ckpt</span> <span class="o">=</span> <span class="n">base_model_ckpt</span><span class="p">,</span>
+    <span class="n">tuned_model_ckpt</span> <span class="o">=</span> <span class="n">tuned_model_ckpt</span><span class="p">,</span>
+    <span class="n">explain_sample_limit</span> <span class="o">=</span> <span class="n">explain_sample_limit</span><span class="p">,</span>
+    <span class="n">sample_method</span><span class="o">=</span> <span class="n">sample_method</span><span class="p">,</span>
+    <span class="n">explain_batch_size</span> <span class="o">=</span> <span class="n">explain_batch_size</span><span class="p">,</span>
+    <span class="n">explain_step</span> <span class="o">=</span> <span class="n">explain_step</span><span class="p">,</span>
+    <span class="n">outpath</span> <span class="o">=</span> <span class="n">default_root_dir</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;explain.txt&quot;</span><span class="p">,</span>
+    <span class="n">accelerator</span> <span class="o">=</span> <span class="n">accelerator</span><span class="p">,</span>
+    <span class="n">seed</span> <span class="o">=</span> <span class="n">seed</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Seed set to 42
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Loaded pretrainer model
+Keep modalities: [0]
+Keep genes: 101; with 12 TFs
+Launching Class 0 Explanation...
+Explainer: 0 samples predicted as class 0.
+Class 0 Explanation Done: 0.09 minutes
+Launching Class 1 Explanation...
+Explainer: 190 samples predicted as class 1.
+        Processing 1th batch...
+                Finished batch 1: 0.11 minutes
+        Processing 2th batch...
+                Finished batch 2: 0.10 minutes
+Class 1 Explanation Done: 0.30 minutes
+Explanation saved to logs/explain.txt
+</pre></div></div>
+</div>
+</section>
+<section id="4.-TensorBoard-Visualization">
+<h2>4. TensorBoard Visualization<a class="headerlink" href="#4.-TensorBoard-Visualization" title="Link to this heading"></a></h2>
+<p>The training progress and metrics can be monitored using TensorBoard by running the following command in the terminal:</p>
+<hr class="docutils" />
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tensorboard<span class="w"> </span>--logdir<span class="w"> </span>logs/fold_1
+</pre></div>
+</div>
+</section>
+<section id="5.-Cleanup">
+<h2>5. Cleanup<a class="headerlink" href="#5.-Cleanup" title="Link to this heading"></a></h2>
+<p>Remove the generated logs and checkpoints to free up space.</p>
+<hr class="docutils" />
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">default_root_dir</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="2.pt.html" class="btn btn-neutral float-left" title="Pretraining" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../api.html" class="btn btn-neutral float-right" title="API Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scdynomics.utils.data.reader &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="scdynomics.utils.data.splitter" href="scdynomics.utils.data.splitter.html" />
+    <link rel="prev" title="scdynomics.utils.data.corpus" href="scdynomics.utils.data.corpus.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.Masked_Pretrainer.html">scdynomics.Masked_Pretrainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.bimodal_pretrain.html">scdynomics.bimodal_pretrain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Encoder.html">scdynomics.FT_Encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Masked_Tuner.html">scdynomics.FT_Masked_Tuner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_MLP_Classifier.html">scdynomics.FT_MLP_Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_kfold_classification.html">scdynomics.ft_kfold_classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_predict.html">scdynomics.ft_clf_predict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_explain.html">scdynomics.ft_clf_explain</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="scdynomics.utils.html">scdynomics.utils</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.html#scdynomics.utils.l1_normalize"><code class="docutils literal notranslate"><span class="pre">l1_normalize()</span></code></a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="scdynomics.utils.data.html">scdynomics.utils.data</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.html#scdynomics.utils.data.Multimodal_Corpus"><code class="docutils literal notranslate"><span class="pre">Multimodal_Corpus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.html#scdynomics.utils.data.Repr_Corpus"><code class="docutils literal notranslate"><span class="pre">Repr_Corpus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.html#scdynomics.utils.data.Tensor_Corpus"><code class="docutils literal notranslate"><span class="pre">Tensor_Corpus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.html#scdynomics.utils.data.kfold_random_split"><code class="docutils literal notranslate"><span class="pre">kfold_random_split()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.html#scdynomics.utils.data.random_split"><code class="docutils literal notranslate"><span class="pre">random_split()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.corpus.html">scdynomics.utils.data.corpus</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">scdynomics.utils.data.reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.data.splitter.html">scdynomics.utils.data.splitter</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.json.html">scdynomics.utils.json</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.pp.html">scdynomics.utils.pp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.ref.html">scdynomics.utils.ref</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.trainer.html">scdynomics.utils.trainer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="scdynomics.utils.html">scdynomics.utils</a></li>
+          <li class="breadcrumb-item"><a href="scdynomics.utils.data.html">scdynomics.utils.data</a></li>
+      <li class="breadcrumb-item active">scdynomics.utils.data.reader</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/generated/scdynomics.utils.data.reader.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-scdynomics.utils.data.reader">
+<span id="scdynomics-utils-data-reader"></span><h1>scdynomics.utils.data.reader<a class="headerlink" href="#module-scdynomics.utils.data.reader" title="Link to this heading"></a></h1>
+<p>Methods to read in data.</p>
+<p>author: jy</p>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#scdynomics.utils.data.reader.csv" title="scdynomics.utils.data.reader.csv"><code class="xref py py-obj docutils literal notranslate"><span class="pre">csv</span></code></a>([path, sep, mode])</p></td>
+<td><p>Extract GEX data from CSV files.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#scdynomics.utils.data.reader.mex" title="scdynomics.utils.data.reader.mex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mex</span></code></a>([path, scmultiomics])</p></td>
+<td><p>Read in 10x MEX data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#scdynomics.utils.data.reader.mtx" title="scdynomics.utils.data.reader.mtx"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mtx</span></code></a>(file[, shape])</p></td>
+<td><p>Read in a mtx file.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#scdynomics.utils.data.reader.scMultiomics_10x_h5" title="scdynomics.utils.data.reader.scMultiomics_10x_h5"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scMultiomics_10x_h5</span></code></a>([path])</p></td>
+<td><p>Read in 10x H5 data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#scdynomics.utils.data.reader.scMultiomics_10x_mex" title="scdynomics.utils.data.reader.scMultiomics_10x_mex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scMultiomics_10x_mex</span></code></a>([path])</p></td>
+<td><p>Read in 10x MEX data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#scdynomics.utils.data.reader.scMultiomics_csv_split" title="scdynomics.utils.data.reader.scMultiomics_csv_split"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scMultiomics_csv_split</span></code></a>(rna_path, atac_path)</p></td>
+<td><p>Extract data from CSV files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#scdynomics.utils.data.reader.scMultiomics_mex_split" title="scdynomics.utils.data.reader.scMultiomics_mex_split"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scMultiomics_mex_split</span></code></a>([rna_path, atac_path])</p></td>
+<td><p>Extract data from MEX (.tar.gz) files.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#scdynomics.utils.data.reader.tsv" title="scdynomics.utils.data.reader.tsv"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tsv</span></code></a>(file[, header])</p></td>
+<td><p>Read in a tsv file.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.reader.csv">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.reader.</span></span><span class="sig-name descname"><span class="pre">csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">','</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'gex'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.reader.csv" title="Link to this definition"></a></dt>
+<dd><p>Extract GEX data from CSV files.
+scRNA and scATAC data are stored in separate files.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.reader.mex">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.reader.</span></span><span class="sig-name descname"><span class="pre">mex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scmultiomics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.reader.mex" title="Link to this definition"></a></dt>
+<dd><p>Read in 10x MEX data.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.reader.mtx">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.reader.</span></span><span class="sig-name descname"><span class="pre">mtx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">set</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.reader.mtx" title="Link to this definition"></a></dt>
+<dd><p>Read in a mtx file.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.reader.scMultiomics_10x_h5">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.reader.</span></span><span class="sig-name descname"><span class="pre">scMultiomics_10x_h5</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.reader.scMultiomics_10x_h5" title="Link to this definition"></a></dt>
+<dd><p>Read in 10x H5 data.
+Tested with 10x datasets, not sure what out other data.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.reader.scMultiomics_10x_mex">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.reader.</span></span><span class="sig-name descname"><span class="pre">scMultiomics_10x_mex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.reader.scMultiomics_10x_mex" title="Link to this definition"></a></dt>
+<dd><p>Read in 10x MEX data.
+Tested with 10x datasets, not sure what out other data.</p>
+<p>Extract data from MEX (.tar.gz) file.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.reader.scMultiomics_csv_split">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.reader.</span></span><span class="sig-name descname"><span class="pre">scMultiomics_csv_split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rna_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atac_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">','</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.reader.scMultiomics_csv_split" title="Link to this definition"></a></dt>
+<dd><p>Extract data from CSV files.
+scRNA and scATAC data are stored in separate files.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.reader.scMultiomics_mex_split">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.reader.</span></span><span class="sig-name descname"><span class="pre">scMultiomics_mex_split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rna_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atac_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.reader.scMultiomics_mex_split" title="Link to this definition"></a></dt>
+<dd><p>Extract data from MEX (.tar.gz) files.
+scRNA and scATAC data are stored in separate files.</p>
+<p>NOT FINISHED!</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.data.reader.tsv">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.data.reader.</span></span><span class="sig-name descname"><span class="pre">tsv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.data.reader.tsv" title="Link to this definition"></a></dt>
+<dd><p>Read in a tsv file.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scdynomics.utils.data.corpus.html" class="btn btn-neutral float-left" title="scdynomics.utils.data.corpus" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scdynomics.utils.data.splitter.html" class="btn btn-neutral float-right" title="scdynomics.utils.data.splitter" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

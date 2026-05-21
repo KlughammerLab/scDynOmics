@@ -1,0 +1,432 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building Genome Reference Files &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Preprocessing Data" href="1.pp_adata.html" />
+    <link rel="prev" title="Tutorials and Examples" href="../examples.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../examples.html">Examples</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Building Genome Reference Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#1.-Initializing-the-Reference-Maker">1. Initializing the Reference Maker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#2.-Generating-and-Saving-References">2. Generating and Saving References</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#3.-Inspecting-the-Result">3. Inspecting the Result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#4.-Building-Input-Token-Dictionary">4. Building Input Token Dictionary</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="1.pp_adata.html">Preprocessing Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.pt.html">Pretraining</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3.ft.html">Fine-Tuning the Foundation Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../examples.html">Tutorials and Examples</a></li>
+      <li class="breadcrumb-item active">Building Genome Reference Files</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/0.make_ref.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Building-Genome-Reference-Files">
+<h1>Building Genome Reference Files<a class="headerlink" href="#Building-Genome-Reference-Files" title="Link to this heading"></a></h1>
+<p><em>Note: Building custom reference files and token dictionaries is completely optional. If you are working with standard human or mouse datasets, you can skip this tutorial and directly use the pre-compiled reference files provided at</em> <code class="docutils literal notranslate"><span class="pre">data\gene_dict\</span></code>.</p>
+<p>This tutorial demonstrates how to parse GFF annotation files, annotate transcription factors (TFs), and generate the required JSON and AnnData (<code class="docutils literal notranslate"><span class="pre">.h5ad</span></code>) reference files for scDynOmics.</p>
+<p>We will walk through setting up the inputs, initializing the reference maker, and exporting the indices.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span><span class="o">,</span><span class="w"> </span><span class="nn">hdf5plugin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scdynomics.utils.ref</span><span class="w"> </span><span class="kn">import</span> <span class="n">Maker</span>
+</pre></div>
+</div>
+</div>
+<section id="1.-Initializing-the-Reference-Maker">
+<h2>1. Initializing the Reference Maker<a class="headerlink" href="#1.-Initializing-the-Reference-Maker" title="Link to this heading"></a></h2>
+<p>To ensure this tutorial is easy to follow and fully reproducible, let’s use the default <code class="docutils literal notranslate"><span class="pre">GFF3</span></code> file already provided in the <code class="docutils literal notranslate"><span class="pre">data</span></code> directory. The included <code class="docutils literal notranslate"><span class="pre">GFF3</span></code> annotations are sourced directly from <a class="reference external" href="https://www.ensembl.org/Mus_musculus/Info/Index">Ensembl</a>.</p>
+<p>For the transcription factor (TF) list, we are using reference files retrieved from the <a class="reference external" href="https://github.com/aertslab/scenicplus/tree/main/resources">SCENIC+</a> project.</p>
+<hr class="docutils" />
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define paths to the GFF and TF list files</span>
+<span class="n">mm10_gff3_path</span> <span class="o">=</span> <span class="s2">&quot;../../data/gff/Mus_musculus.GRCm38.102.gff3.gz&quot;</span>
+<span class="n">mm10_tf_list_path</span> <span class="o">=</span> <span class="s2">&quot;../../data/tf_list/allTFs_mm.txt&quot;</span>
+
+<span class="c1"># Instantiate the Maker class</span>
+<span class="n">reference_maker</span> <span class="o">=</span> <span class="n">Maker</span><span class="p">(</span>
+    <span class="n">gff_path</span><span class="o">=</span><span class="n">mm10_gff3_path</span><span class="p">,</span>
+    <span class="n">tf_list_path</span><span class="o">=</span><span class="n">mm10_tf_list_path</span><span class="p">,</span>
+    <span class="n">remove_non_coding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">promoter_tss_upstream</span><span class="o">=</span><span class="mi">1500</span><span class="p">,</span>
+    <span class="n">promoter_tss_downstream</span><span class="o">=</span><span class="mi">500</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loaded </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">reference_maker</span><span class="o">.</span><span class="n">gene_dict</span><span class="p">)</span><span class="si">}</span><span class="s2"> genes from the mm10 GFF.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Loaded 22452 genes from the mm10 GFF.
+</pre></div></div>
+</div>
+</section>
+<section id="2.-Generating-and-Saving-References">
+<h2>2. Generating and Saving References<a class="headerlink" href="#2.-Generating-and-Saving-References" title="Link to this heading"></a></h2>
+<p>With the data parsed, we can now output our reference formats.</p>
+<ol class="arabic simple">
+<li><p><strong>JSON Dictionary:</strong> Contains the mapped genes, transcripts, proteins, and promoters.</p></li>
+<li><p><strong>Gene Expression AnnData Index:</strong> Creates a structural index for expression matrices, sorting transcription factors to the top.</p></li>
+</ol>
+<hr class="docutils" />
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">output_json_path</span> <span class="o">=</span> <span class="s2">&quot;ref.json&quot;</span>
+<span class="n">output_h5ad_path</span> <span class="o">=</span> <span class="s2">&quot;ref.h5ad&quot;</span>
+
+<span class="c1"># 1. Output the dictionary</span>
+<span class="n">ref_dict</span> <span class="o">=</span> <span class="n">reference_maker</span><span class="o">.</span><span class="n">output_dict</span><span class="p">(</span><span class="n">save_path</span><span class="o">=</span><span class="n">output_json_path</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Saved JSON reference.&quot;</span><span class="p">)</span>
+
+<span class="c1"># 2. Output the Gene Expression AnnData index</span>
+<span class="n">gex_adata</span> <span class="o">=</span> <span class="n">reference_maker</span><span class="o">.</span><span class="n">output_gex_index</span><span class="p">(</span>
+    <span class="n">skip_mt</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="c1"># Keeping mitochondrial genes in the reference</span>
+    <span class="n">save_path</span><span class="o">=</span><span class="n">output_h5ad_path</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Saved AnnData reference.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Saved JSON reference.
+Saved AnnData reference.
+</pre></div></div>
+</div>
+</section>
+<section id="3.-Inspecting-the-Result">
+<h2>3. Inspecting the Result<a class="headerlink" href="#3.-Inspecting-the-Result" title="Link to this heading"></a></h2>
+<p>Let’s look at the generated AnnData object to verify our gene indexing and TF tagging worked correctly.</p>
+<hr class="docutils" />
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># View the AnnData structure</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gex_adata</span><span class="p">)</span>
+
+<span class="c1"># View the variable (gene) metadata</span>
+<span class="n">display</span><span class="p">(</span><span class="n">gex_adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+AnnData object with n_obs × n_vars = 0 × 22452
+    var: &#39;name&#39;, &#39;type&#39;, &#39;chr&#39;, &#39;start&#39;, &#39;end&#39;, &#39;strand&#39;, &#39;promoters&#39;, &#39;mt&#39;
+    uns: &#39;n_tf&#39;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>name</th>
+      <th>type</th>
+      <th>chr</th>
+      <th>start</th>
+      <th>end</th>
+      <th>strand</th>
+      <th>promoters</th>
+      <th>mt</th>
+    </tr>
+    <tr>
+      <th>id</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>ENSMUSG00000025902</th>
+      <td>Sox17</td>
+      <td>tf</td>
+      <td>1</td>
+      <td>4490931</td>
+      <td>4497354</td>
+      <td>-</td>
+      <td>chr1:4495913-4497913;chr1:4496257-4498257;chr1...</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>ENSMUSG00000025912</th>
+      <td>Mybl1</td>
+      <td>tf</td>
+      <td>1</td>
+      <td>9667415</td>
+      <td>9700209</td>
+      <td>-</td>
+      <td>chr1:9699709-9701709;chr1:9699524-9701524;chr1...</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>ENSMUSG00000099032</th>
+      <td>Tcf24</td>
+      <td>tf</td>
+      <td>1</td>
+      <td>9960163</td>
+      <td>9967932</td>
+      <td>-</td>
+      <td>chr1:9967432-9969432;chr1:9962309-9964309</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>ENSMUSG00000042414</th>
+      <td>Prdm14</td>
+      <td>tf</td>
+      <td>1</td>
+      <td>13113457</td>
+      <td>13127163</td>
+      <td>-</td>
+      <td>chr1:13126663-13128663</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>ENSMUSG00000005886</th>
+      <td>Ncoa2</td>
+      <td>tf</td>
+      <td>1</td>
+      <td>13139105</td>
+      <td>13374083</td>
+      <td>-</td>
+      <td>chr1:13371939-13373939;chr1:13373583-13375583;...</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+</section>
+<section id="4.-Building-Input-Token-Dictionary">
+<h2>4. Building Input Token Dictionary<a class="headerlink" href="#4.-Building-Input-Token-Dictionary" title="Link to this heading"></a></h2>
+<p>In this final step, we construct a unified token dictionary that maps genes from different species (like mouse <code class="docutils literal notranslate"><span class="pre">mm10</span></code> and human <code class="docutils literal notranslate"><span class="pre">hg38</span></code>) to unique integer IDs. This is crucial for downstream machine learning tasks where text-based gene names must be converted into numerical tokens.</p>
+<p>Here is a breakdown of what the code accomplishes:</p>
+<ul class="simple">
+<li><p><strong>Common Tokens:</strong> Assigns baseline tokens (<code class="docutils literal notranslate"><span class="pre">&lt;MASK&gt;</span></code> = 0, <code class="docutils literal notranslate"><span class="pre">&lt;PAD&gt;</span></code> = 1) used for sequence padding and masking during model training.</p></li>
+<li><p><strong>Species Integration:</strong> Loads the pre-computed AnnData references for both mouse (<code class="docutils literal notranslate"><span class="pre">mm10</span></code>) and human (<code class="docutils literal notranslate"><span class="pre">hg38</span></code>), explicitly filtering out mitochondrial genes.</p></li>
+<li><p><strong>Sequential Numbering:</strong> Iterates through the genes of each species, assigning a unique, sequential integer ID to each gene.</p></li>
+<li><p><strong>Reverse Mapping:</strong> Generates a <code class="docutils literal notranslate"><span class="pre">reverse</span></code> lookup dictionary that allows us to easily map any given integer ID back to its original gene name and source species.</p></li>
+<li><p><strong>TF Counts:</strong> Extracts and stores the total number of TFs (<code class="docutils literal notranslate"><span class="pre">n_tf</span></code>) for each species, directly indcating the boundary between TFs and other genes.</p></li>
+</ul>
+<hr class="docutils" />
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialization</span>
+<span class="n">token_dict</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;common&#39;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(),</span>
+    <span class="s1">&#39;mm10&#39;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(),</span>
+    <span class="s1">&#39;hg38&#39;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(),</span>
+    <span class="s1">&#39;reverse&#39;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(),</span>
+    <span class="s1">&#39;n_tf&#39;</span><span class="p">:{</span>
+        <span class="s1">&#39;mm10&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s1">&#39;hg38&#39;</span><span class="p">:</span> <span class="kc">None</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1"># Read in references</span>
+<span class="n">mm10_ref</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span>
+    <span class="s1">&#39;../../data/gene_dict/mm10.pan_promoter.ind.h5ad&#39;</span><span class="p">,</span>
+    <span class="n">backed</span><span class="o">=</span><span class="s1">&#39;r&#39;</span>
+<span class="p">)</span>
+<span class="n">hg38_ref</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span>
+    <span class="s1">&#39;../../data/gene_dict/hg38.pan_promoter.ind.h5ad&#39;</span><span class="p">,</span>
+    <span class="n">backed</span><span class="o">=</span><span class="s1">&#39;r&#39;</span>
+<span class="p">)</span>
+
+<span class="c1"># Remove MT genes</span>
+<span class="n">mm10_ref</span> <span class="o">=</span> <span class="n">mm10_ref</span><span class="p">[:,</span> <span class="n">mm10_ref</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s1">&#39;mt&#39;</span><span class="p">]</span> <span class="o">!=</span> <span class="kc">True</span><span class="p">]</span>
+<span class="n">hg38_ref</span> <span class="o">=</span> <span class="n">hg38_ref</span><span class="p">[:,</span> <span class="n">hg38_ref</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s1">&#39;mt&#39;</span><span class="p">]</span> <span class="o">!=</span> <span class="kc">True</span><span class="p">]</span>
+
+<span class="c1"># common tokens no matter of species</span>
+<span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;common&#39;</span><span class="p">][</span><span class="s1">&#39;&lt;MASK&gt;&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;common&#39;</span><span class="p">][</span><span class="s1">&#39;&lt;PAD&gt;&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">used_token</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;common&#39;</span><span class="p">])</span>
+
+<span class="c1"># mm10 tokens</span>
+<span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;mm10&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">gene</span><span class="p">:</span> <span class="n">i</span><span class="o">+</span><span class="n">used_token</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">gene</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mm10_ref</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="n">used_token</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;mm10&#39;</span><span class="p">])</span>
+
+<span class="c1"># hg38 tokens</span>
+<span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;hg38&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">gene</span><span class="p">:</span> <span class="n">i</span><span class="o">+</span><span class="n">used_token</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">gene</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">hg38_ref</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="n">used_token</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;hg38&#39;</span><span class="p">])</span>
+
+<span class="c1"># Reverse dictionary</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;common&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;reverse&#39;</span><span class="p">]</span>
+    <span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;reverse&#39;</span><span class="p">]</span> <span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;gene&#39;</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span>
+        <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;common&#39;</span>
+    <span class="p">}</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;mm10&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;reverse&#39;</span><span class="p">]</span>
+    <span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;reverse&#39;</span><span class="p">]</span> <span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;gene&#39;</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span>
+        <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;mm10&#39;</span>
+    <span class="p">}</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;hg38&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;reverse&#39;</span><span class="p">]</span>
+    <span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;reverse&#39;</span><span class="p">]</span> <span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;gene&#39;</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span>
+        <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;hg38&#39;</span>
+    <span class="p">}</span>
+
+<span class="c1"># n_tf</span>
+<span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;n_tf&#39;</span><span class="p">][</span><span class="s1">&#39;mm10&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">mm10_ref</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">&#39;n_tf&#39;</span><span class="p">])</span>
+<span class="n">token_dict</span><span class="p">[</span><span class="s1">&#39;n_tf&#39;</span><span class="p">][</span><span class="s1">&#39;hg38&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">hg38_ref</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">&#39;n_tf&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../examples.html" class="btn btn-neutral float-left" title="Tutorials and Examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="1.pp_adata.html" class="btn btn-neutral float-right" title="Preprocessing Data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

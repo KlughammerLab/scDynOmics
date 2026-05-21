@@ -1,0 +1,66 @@
+{   
+    "model_hparams":{
+        "attention": "linformer",
+        "train_mode": "bin",
+        "species": "mm10",
+        "input_drop_prob": 0.15,
+        "input_mod": 2,
+        "value_bins": 15,
+        "binning_factor": 1,
+        "embed_dim": 96,
+        "dim_key": null,
+        "dim_value": null,
+        "attn_dropout": 0.0,
+        "causal": false,
+        "projection_len": 500,
+        "switch_tf_proj_layer": [true, false],
+        "num_heads": 12,
+        "dim_feedforward": 768,
+        "dropout_prob": 0.0,
+        "bias": true,
+        "glu": true,
+        "layer_norm_eps": 1e-05,
+        "use_rotary_embeddings": false,
+        "num_layers": 12,
+        "pre_norm": true,
+
+        "pool_method": null,
+        "pool_out_size": 1,
+
+        "loss_reduction": "mean",
+        "weight_decay": 0.01,
+        "betas": [0.9, 0.98],
+        "momentum": 0.9,
+        "learning_rate": 5e-5,
+
+        "scheduler": "cosine",
+        "sch_warmpup_epochs": null,
+        "sch_warmpup_factor": 1,
+        "sch_T_0": 20,
+        "sch_T_mult": 2,
+        "min_lr": 5e-6,
+        "record_grad_norm": false
+    },
+    "dataloader_hparams":{
+        "batch_per_device": 1,
+        "total_batch_size": 1
+    },
+    "trainer_hparams":{
+        "max_epochs": 1,
+        "precision": 32,
+        "num_nodes": 1,
+        "log_every_n_steps": 1,
+        "gradient_clip_val": 0.5,
+        "gradient_clip_algorithm": "value",
+        "enable_progress_bar": false
+    },
+    "callback_hparams":{
+        "ModelCheckpoint": {
+            "every_n_epochs": 1,
+            "save_last": true,
+            "monitor": "vali.masked_loss",
+            "mode": "min",
+            "save_top_k": 0
+        }
+    }
+}

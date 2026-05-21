@@ -1,0 +1,185 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scdynomics.utils.ref &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="scdynomics.utils.trainer" href="scdynomics.utils.trainer.html" />
+    <link rel="prev" title="scdynomics.utils.pp.qc" href="scdynomics.utils.pp.qc.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.Masked_Pretrainer.html">scdynomics.Masked_Pretrainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.bimodal_pretrain.html">scdynomics.bimodal_pretrain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Encoder.html">scdynomics.FT_Encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Masked_Tuner.html">scdynomics.FT_Masked_Tuner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_MLP_Classifier.html">scdynomics.FT_MLP_Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_kfold_classification.html">scdynomics.ft_kfold_classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_predict.html">scdynomics.ft_clf_predict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_explain.html">scdynomics.ft_clf_explain</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="scdynomics.utils.html">scdynomics.utils</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.html#scdynomics.utils.l1_normalize"><code class="docutils literal notranslate"><span class="pre">l1_normalize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.data.html">scdynomics.utils.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.json.html">scdynomics.utils.json</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.pp.html">scdynomics.utils.pp</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">scdynomics.utils.ref</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#scdynomics.utils.ref.Maker"><code class="docutils literal notranslate"><span class="pre">Maker</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.trainer.html">scdynomics.utils.trainer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="scdynomics.utils.html">scdynomics.utils</a></li>
+      <li class="breadcrumb-item active">scdynomics.utils.ref</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/generated/scdynomics.utils.ref.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-scdynomics.utils.ref">
+<span id="scdynomics-utils-ref"></span><h1>scdynomics.utils.ref<a class="headerlink" href="#module-scdynomics.utils.ref" title="Link to this heading"></a></h1>
+<p>Genome reference for scDynOmics</p>
+<p>author: jy</p>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#scdynomics.utils.ref.Maker" title="scdynomics.utils.ref.Maker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Maker</span></code></a>([gff_path, tf_list_path, load_path, ...])</p></td>
+<td><p>Load in GFF file and parse gene records Annotate TFs based on a given list and mitochrondrial genes based on Chromosome name</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="scdynomics.utils.ref.Maker">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scdynomics.utils.ref.</span></span><span class="sig-name descname"><span class="pre">Maker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gff_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tf_list_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">load_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gene_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{'gene':</span> <span class="pre">None,</span> <span class="pre">'ncRNA_gene':</span> <span class="pre">None,</span> <span class="pre">'pseudogene':</span> <span class="pre">None}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trans_structure_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{'exon':</span> <span class="pre">None,</span> <span class="pre">'five_prime_UTR':</span> <span class="pre">None,</span> <span class="pre">'three_prime_UTR':</span> <span class="pre">None}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cds_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{'CDS':</span> <span class="pre">None}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_non_coding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_weird</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exempt_chr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{'MT':</span> <span class="pre">True,</span> <span class="pre">'X':</span> <span class="pre">True,</span> <span class="pre">'Y':</span> <span class="pre">True}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">promoter_tss_upstream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">promoter_tss_downstream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.ref.Maker" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Load in GFF file and parse gene records
+Annotate TFs based on a given list
+and mitochrondrial genes based on Chromosome name</p>
+<p>Weird genes
+(not on standard chromosomes or mitochrondria)
+are removed by default</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.ref.Maker.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gff_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tf_list_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">load_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gene_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{'gene':</span> <span class="pre">None,</span> <span class="pre">'ncRNA_gene':</span> <span class="pre">None,</span> <span class="pre">'pseudogene':</span> <span class="pre">None}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trans_structure_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{'exon':</span> <span class="pre">None,</span> <span class="pre">'five_prime_UTR':</span> <span class="pre">None,</span> <span class="pre">'three_prime_UTR':</span> <span class="pre">None}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cds_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{'CDS':</span> <span class="pre">None}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_non_coding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_weird</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exempt_chr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{'MT':</span> <span class="pre">True,</span> <span class="pre">'X':</span> <span class="pre">True,</span> <span class="pre">'Y':</span> <span class="pre">True}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">promoter_tss_upstream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">promoter_tss_downstream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.ref.Maker.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.ref.Maker.load_epdnew_tss">
+<span class="sig-name descname"><span class="pre">load_epdnew_tss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.ref.Maker.load_epdnew_tss" title="Link to this definition"></a></dt>
+<dd><p>Load in EPDnew TSS data</p>
+<p>WARNING:
+Due to the inconsistency with ENSEMBL GFF
+Not using this function for now</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.ref.Maker.output_dict">
+<span class="sig-name descname"><span class="pre">output_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#scdynomics.utils.ref.Maker.output_dict" title="Link to this definition"></a></dt>
+<dd><p>Output gene dict</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scdynomics.utils.ref.Maker.output_gex_index">
+<span class="sig-name descname"><span class="pre">output_gex_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">skip_mt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#scdynomics.utils.ref.Maker.output_gex_index" title="Link to this definition"></a></dt>
+<dd><p>Output Index(Gene) for Gene Expression Matrix AnnData</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scdynomics.utils.pp.qc.html" class="btn btn-neutral float-left" title="scdynomics.utils.pp.qc" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scdynomics.utils.trainer.html" class="btn btn-neutral float-right" title="scdynomics.utils.trainer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

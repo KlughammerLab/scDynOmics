@@ -1,0 +1,210 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scdynomics.ft_kfold_classification &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="scdynomics.ft_clf_predict" href="scdynomics.ft_clf_predict.html" />
+    <link rel="prev" title="scdynomics.FT_MLP_Classifier" href="scdynomics.FT_MLP_Classifier.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.Masked_Pretrainer.html">scdynomics.Masked_Pretrainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.bimodal_pretrain.html">scdynomics.bimodal_pretrain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Encoder.html">scdynomics.FT_Encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Masked_Tuner.html">scdynomics.FT_Masked_Tuner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_MLP_Classifier.html">scdynomics.FT_MLP_Classifier</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">scdynomics.ft_kfold_classification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scdynomics.ft_kfold_classification"><code class="docutils literal notranslate"><span class="pre">ft_kfold_classification()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_predict.html">scdynomics.ft_clf_predict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_explain.html">scdynomics.ft_clf_explain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.utils.html">scdynomics.utils</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+      <li class="breadcrumb-item active">scdynomics.ft_kfold_classification</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/generated/scdynomics.ft_kfold_classification.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="scdynomics-ft-kfold-classification">
+<h1>scdynomics.ft_kfold_classification<a class="headerlink" href="#scdynomics-ft-kfold-classification" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.ft_kfold_classification">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.</span></span><span class="sig-name descname"><span class="pre">ft_kfold_classification</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clf_adata_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hvg_selection_mod</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nHVGs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hvg_span</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hvg_flavor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'seurat'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mod1_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mod2_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obs_label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'celltype'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_folds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stratify_test</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stratify_valid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataloader_worker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_model_ckpt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unfreeze_embedder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unfreeze_embedder_target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'sgt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tuned_model_ckpt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_ckpt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'best'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rand_ckpt_save_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_dict_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'../data/gene_dict/token_dict.json.gz'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_root_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'../logs'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_callback_metrics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_label_dict</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ndevices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accelerator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'cpu'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="headerlink" href="#scdynomics.ft_kfold_classification" title="Link to this definition"></a></dt>
+<dd><p>Classification pipeline for multimodal or monomodal data
+with k-fold cross validation.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>config_path</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></dt><dd><p>Path to the JSON configuration file containing model hyperparameters.</p>
+</dd>
+<dt><strong>clf_adata_path</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></dt><dd><p>Path to the AnnData file containing the fine-tuning dataset.</p>
+</dd>
+<dt><strong>hvg_selection_mod</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The modality layer to base Highly Variable Gene (HVG) selection on.</p>
+</dd>
+<dt><strong>nHVGs</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">2000</span></code>)</dt><dd><p>Number of highly variable genes to select. If None, no subsetting is performed.</p>
+</dd>
+<dt><strong>hvg_span</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0.3</span></code>)</dt><dd><p>The fraction of data used for the loess fit during HVG selection.</p>
+</dd>
+<dt><strong>hvg_flavor</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;seurat&quot;</span></code>)</dt><dd><p>The flavor of HVG selection to use (e.g., ‘seurat’, ‘cell_ranger’).</p>
+</dd>
+<dt><strong>mod1_layer</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The key in <code class="docutils literal notranslate"><span class="pre">adata.layers</span></code> corresponding to the first modality.</p>
+</dd>
+<dt><strong>mod2_layer</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The key in <code class="docutils literal notranslate"><span class="pre">adata.layers</span></code> corresponding to the second modality.</p>
+</dd>
+<dt><strong>obs_label</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;celltype&quot;</span></code>)</dt><dd><p>The key in <code class="docutils literal notranslate"><span class="pre">adata.obs</span></code> that contains the classification target labels.</p>
+</dd>
+<dt><strong>n_folds</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">5</span></code>)</dt><dd><p>The number of folds for cross-validation. If 1, performs a single train-test split.</p>
+</dd>
+<dt><strong>valid_fraction</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0.001</span></code>)</dt><dd><p>The fraction of data to allocate for validation in each fold.</p>
+</dd>
+<dt><strong>test_fraction</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The fraction of data to allocate for testing (used if <code class="docutils literal notranslate"><span class="pre">n_folds</span></code> == 1).</p>
+</dd>
+<dt><strong>stratify_test</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>Whether to stratify the test split based on class labels.</p>
+</dd>
+<dt><strong>stratify_valid</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>Whether to stratify the validation split based on class labels.</p>
+</dd>
+<dt><strong>dataloader_worker</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">10</span></code>)</dt><dd><p>Number of worker processes for data loading.</p>
+</dd>
+<dt><strong>base_model_ckpt</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Path to the pretrained foundation model checkpoint.</p>
+</dd>
+<dt><strong>unfreeze_embedder</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>Whether to unfreeze the initial embedding layers.</p>
+</dd>
+<dt><strong>unfreeze_embedder_target</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;sgt&quot;</span></code>)</dt><dd><p>Which sub-embedding to unfreeze: <code class="docutils literal notranslate"><span class="pre">&quot;sgt&quot;</span></code> (gene-token / position embedding),
+<code class="docutils literal notranslate"><span class="pre">&quot;val&quot;</span></code> (value-bin embedding),
+or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>.</p>
+</dd>
+<dt><strong>tuned_model_ckpt</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Path to an existing fine-tuned model checkpoint to resume training.</p>
+</dd>
+<dt><strong>test_ckpt</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code>)</dt><dd><p>The checkpoint to load before running the test suite (“best” or “last”).</p>
+</dd>
+<dt><strong>rand_ckpt_save_path</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Path to save the randomly initialized model (if no base model is provided).</p>
+</dd>
+<dt><strong>token_dict_path</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;../data/gene_dict/token_dict.json.gz&quot;</span></code>)</dt><dd><p>Path to the gene token dictionary.</p>
+</dd>
+<dt><strong>default_root_dir</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;../logs&quot;</span></code>)</dt><dd><p>Directory to save training logs and checkpoints.</p>
+</dd>
+<dt><strong>save_callback_metrics</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>Whether to save the accumulated training metrics to a JSON file.</p>
+</dd>
+<dt><strong>save_label_dict</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>Whether to save the mapping between text labels and integer classes to a JSON file.</p>
+</dd>
+<dt><strong>seed</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">42</span></code>)</dt><dd><p>Random seed for split reproducibility.</p>
+</dd>
+<dt><strong>ndevices</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">1</span></code>)</dt><dd><p>Number of accelerator devices to use.</p>
+</dd>
+<dt><strong>accelerator</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code>)</dt><dd><p>The accelerator to be used for training.
+It can be “auto”, “cuda”, “mps”, or “cpu”.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">tuple</span></code></dt><dd><dl class="simple">
+<dt><strong>trainer</strong>: <code class="docutils literal notranslate"><span class="pre">pytorch_lightning.Trainer</span></code></dt><dd><p>The PyTorch Lightning trainer object from the final fold.</p>
+</dd>
+<dt><strong>pretrainer</strong>: <code class="docutils literal notranslate"><span class="pre">Masked_Pretrainer</span></code></dt><dd><p>The (partitioned) base model used for encoding.</p>
+</dd>
+<dt><strong>classifier</strong>: <code class="docutils literal notranslate"><span class="pre">FT_MLP_Classifier</span></code></dt><dd><p>The trained fine-tuning classifier model.</p>
+</dd>
+<dt><strong>clf_data</strong>: <code class="docutils literal notranslate"><span class="pre">Multimodal_Corpus</span></code></dt><dd><p>The loaded and processed multimodal dataset corpus.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scdynomics.FT_MLP_Classifier.html" class="btn btn-neutral float-left" title="scdynomics.FT_MLP_Classifier" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scdynomics.ft_clf_predict.html" class="btn btn-neutral float-right" title="scdynomics.ft_clf_predict" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

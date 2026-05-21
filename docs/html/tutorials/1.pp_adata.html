@@ -1,0 +1,436 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preprocessing Data &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Pretraining" href="2.pt.html" />
+    <link rel="prev" title="Building Genome Reference Files" href="0.make_ref.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../examples.html">Examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="0.make_ref.html">Building Genome Reference Files</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Preprocessing Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#1.-Pretraining-Pipeline">1. Pretraining Pipeline</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#1.1-Mapping-Raw-Inputs-to-Reference-Feature-Space">1.1 Mapping Raw Inputs to Reference Feature Space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#1.2-Quality-Control-(QC)-and-Normalization">1.2 Quality Control (QC) and Normalization</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#2.-Fine-Tuning-Pipeline">2. Fine-Tuning Pipeline</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#2.1:-Multimodal-Processing">2.1: Multimodal Processing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#2.2:-Monomodal-Processing">2.2: Monomodal Processing</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="2.pt.html">Pretraining</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3.ft.html">Fine-Tuning the Foundation Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../examples.html">Tutorials and Examples</a></li>
+      <li class="breadcrumb-item active">Preprocessing Data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/1.pp_adata.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Preprocessing-Data">
+<h1>Preprocessing Data<a class="headerlink" href="#Preprocessing-Data" title="Link to this heading"></a></h1>
+<p>This notebook outlines the data preprocessing steps required for scDynOmics. Before starting, ensure your data meets the following formatting requirements:</p>
+<ul class="simple">
+<li><p><strong>Gene Identifiers:</strong> The <code class="docutils literal notranslate"><span class="pre">adata.var</span></code> index must use Ensembl IDs.</p></li>
+<li><p><strong>ATAC Annotations:</strong> Peak annotations must follow the <code class="docutils literal notranslate"><span class="pre">chrN:start-end</span></code> format.</p></li>
+</ul>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span><span class="o">,</span><span class="w"> </span><span class="nn">hdf5plugin</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scdynomics.utils.pp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scdynomics.utils.data.reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">scMultiomics_10x_h5</span>
+
+<span class="n">temp_data_name</span> <span class="o">=</span> <span class="s2">&quot;temp.h5&quot;</span>
+
+<span class="c1"># Download the sample data from 10x Genomics and save it as &quot;temp.h5&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">&quot;curl -O https://cf.10xgenomics.com/samples/cell-arc/2.0.0/e18_mouse_brain_fresh_5k/e18_mouse_brain_fresh_5k_filtered_feature_bc_matrix.h5&quot;</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">&quot;e18_mouse_brain_fresh_5k_filtered_feature_bc_matrix.h5&quot;</span><span class="p">,</span> <span class="n">temp_data_name</span><span class="p">)</span>
+
+<span class="c1"># Process the data and load it into AnnData objects</span>
+<span class="n">raw_gex</span><span class="p">,</span> <span class="n">raw_peaks</span> <span class="o">=</span> <span class="n">scMultiomics_10x_h5</span><span class="p">(</span><span class="n">temp_data_name</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temp_data_name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Data loaded successfully.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Raw GEX adata: </span><span class="si">{</span><span class="n">raw_gex</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Raw PEAKS adata: </span><span class="si">{</span><span class="n">raw_peaks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Set the reference data paths</span>
+<span class="n">ref_adata</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s2">&quot;../../data/gene_dict/mm10.pan_promoter.ind.h5ad&quot;</span><span class="p">)</span>
+<span class="n">ref_dict_path</span> <span class="o">=</span> <span class="s2">&quot;../../data/gene_dict/mm10.pan_promoter.dict.json.gz&quot;</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 85.0M  100 85.0M    0     0   106M      0 --:--:-- --:--:-- --:--:--  106M
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+Data loaded successfully.
+Raw GEX adata: View of AnnData object with n_obs × n_vars = 4878 × 32284
+Raw PEAKS adata: View of AnnData object with n_obs × n_vars = 4878 × 172193
+</pre></div></div>
+</div>
+<section id="1.-Pretraining-Pipeline">
+<h2>1. Pretraining Pipeline<a class="headerlink" href="#1.-Pretraining-Pipeline" title="Link to this heading"></a></h2>
+<p>The pretraining phase requires aligning your data to a standard reference.</p>
+<p><strong>Expected Input:</strong> Multimodal samples containing two modalities that represent distinct time points.</p>
+<hr class="docutils" />
+<section id="1.1-Mapping-Raw-Inputs-to-Reference-Feature-Space">
+<h3>1.1 Mapping Raw Inputs to Reference Feature Space<a class="headerlink" href="#1.1-Mapping-Raw-Inputs-to-Reference-Feature-Space" title="Link to this heading"></a></h3>
+<p>We first align the raw gene expression and peak data to the provided reference genome to ensure consistent feature spaces.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Align the raw data to the reference data</span>
+<span class="n">gex_adata</span> <span class="o">=</span> <span class="n">pp</span><span class="o">.</span><span class="n">align</span><span class="o">.</span><span class="n">align_genes_to_reference</span><span class="p">(</span>
+    <span class="n">raw_gex</span><span class="p">,</span>
+    <span class="n">ref_adata</span> <span class="o">=</span> <span class="n">ref_adata</span><span class="p">,</span>
+    <span class="n">handle_duplicated</span> <span class="o">=</span> <span class="s1">&#39;sum&#39;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Map the peaks to the reference promoters</span>
+<span class="n">atac_adata</span> <span class="o">=</span> <span class="n">pp</span><span class="o">.</span><span class="n">align</span><span class="o">.</span><span class="n">align_peaks_to_reference</span><span class="p">(</span>
+    <span class="n">raw_peaks</span><span class="p">,</span>
+    <span class="n">ref_adata</span> <span class="o">=</span> <span class="n">ref_adata</span><span class="p">,</span>
+    <span class="n">ref_dict_path</span> <span class="o">=</span> <span class="n">ref_dict_path</span>
+<span class="p">)</span>
+
+<span class="c1"># Check</span>
+<span class="k">assert</span> <span class="n">gex_adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">atac_adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">gex_adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">atac_adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+
+<span class="c1"># Combining into same AnnData object</span>
+<span class="n">pt_adata</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">AnnData</span><span class="p">(</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">gex_adata</span><span class="o">.</span><span class="n">X</span><span class="p">,</span>
+    <span class="n">obs</span> <span class="o">=</span> <span class="n">gex_adata</span><span class="o">.</span><span class="n">obs</span><span class="p">,</span>
+    <span class="n">var</span> <span class="o">=</span> <span class="n">gex_adata</span><span class="o">.</span><span class="n">var</span><span class="p">,</span>
+    <span class="n">layers</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;pan_promoter&quot;</span><span class="p">:</span> <span class="n">atac_adata</span><span class="o">.</span><span class="n">X</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Overview of the processed AnnData: </span><span class="si">{</span><span class="n">pt_adata</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/ag_klughammer/gyu/.conda/envs/pg_0/lib/python3.11/site-packages/scdynomics/utils/pp/align.py:108: UserWarning: Some chromosomes were not found in the reference and were ignored: {&#39;GL456233.1&#39;: 1, &#39;JH584304.1&#39;: 1, &#39;GL456216.1&#39;: 1, &#39;JH584292.1&#39;: 1, &#39;JH584295.1&#39;: 1}
+  warnings.warn(
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Overview of the processed AnnData: AnnData object with n_obs × n_vars = 4878 × 22452
+    var: &#39;name&#39;, &#39;type&#39;, &#39;chr&#39;, &#39;start&#39;, &#39;end&#39;, &#39;strand&#39;, &#39;promoters&#39;, &#39;mt&#39;
+    layers: &#39;pan_promoter&#39;
+</pre></div></div>
+</div>
+</section>
+<section id="1.2-Quality-Control-(QC)-and-Normalization">
+<h3>1.2 Quality Control (QC) and Normalization<a class="headerlink" href="#1.2-Quality-Control-(QC)-and-Normalization" title="Link to this heading"></a></h3>
+<p>Next, we filter out low-quality cells, remove mitochondrial genes, and normalize the data.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># WARNING: adata.X seems to be already log-transformed. -&gt; it is not, so this can be ignored.</span>
+<span class="c1"># https://github.com/scverse/scanpy/issues/1333</span>
+<span class="n">pped_adata</span> <span class="o">=</span> <span class="n">pp</span><span class="o">.</span><span class="n">pipeline</span><span class="p">(</span>
+    <span class="n">pt_adata</span><span class="p">,</span>
+    <span class="n">ref_adata</span> <span class="o">=</span> <span class="n">ref_adata</span><span class="p">,</span>
+    <span class="n">layers</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;pan_promoter&#39;</span><span class="p">],</span>
+    <span class="n">matching_strategy</span> <span class="o">=</span> <span class="s1">&#39;align&#39;</span><span class="p">,</span>
+    <span class="n">filtering</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">min_genes</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="c1"># Only filtering cells</span>
+    <span class="n">remove_outliers</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">log1p</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">normalizing</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">target_sum</span> <span class="o">=</span> <span class="mf">1e4</span><span class="p">,</span>
+    <span class="n">methods</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;tpm&#39;</span><span class="p">,</span> <span class="s1">&#39;cpm_promoter&#39;</span><span class="p">],</span>
+    <span class="n">remove_mt</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="c1"># Remove mitochondrial genes</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Overview of the adata object: </span><span class="si">{</span><span class="n">pped_adata</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Genes are already aligned to the reference.
+WARNING: adata.X seems to be already log-transformed.
+
+Overview of the adata object: AnnData object with n_obs × n_vars = 4850 × 22439
+    var: &#39;name&#39;, &#39;type&#39;, &#39;chr&#39;, &#39;start&#39;, &#39;end&#39;, &#39;strand&#39;, &#39;promoters&#39;
+    uns: &#39;log1p&#39;
+    layers: &#39;pan_promoter&#39;
+
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="2.-Fine-Tuning-Pipeline">
+<h2>2. Fine-Tuning Pipeline<a class="headerlink" href="#2.-Fine-Tuning-Pipeline" title="Link to this heading"></a></h2>
+<p>Preparing data for downstream fine-tuning requires a slightly different, more flexible approach compared to strict pretraining:</p>
+<ul class="simple">
+<li><p><strong>Feature Selection (Optional):</strong> To reduce dimensionality, you may optionally subset the dataset to only include Highly Variable Genes (HVGs) or peaks. If you prefer to retain the full feature space, this step can be bypassed.</p></li>
+<li><p><strong>Filtering:</strong> Strict cell and gene filtering is highly dependent on your specific downstream task. However, to maintain computational stability, establishing a baseline filter of <code class="docutils literal notranslate"><span class="pre">min_genes</span> <span class="pre">=</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">min_cells</span> <span class="pre">=</span> <span class="pre">1</span></code> is strongly recommended.</p></li>
+<li><p><strong>Flexibility:</strong> The fine-tuning preprocessing pipeline is highly modular. It allows you to customize or skip steps based on the state of your input data. For example, if your dataset has already been normalized using a custom external method, you could skip the normalization step.</p></li>
+<li><p><strong>Hyperparameters:</strong> Please ensure you adjust the functional pipeline arguments below to best fit the distribution and specific needs of your dataset.</p></li>
+</ul>
+<hr class="docutils" />
+<section id="2.1:-Multimodal-Processing">
+<h3>2.1: Multimodal Processing<a class="headerlink" href="#2.1:-Multimodal-Processing" title="Link to this heading"></a></h3>
+<p>This example uses a 10-cell sample from the <a class="reference external" href="https://scvelo.readthedocs.io/en/stable/scvelo.datasets.gastrulation_e75.html">Gastrulation dataset</a>, formatted as processed RNA velocity with scVelo.</p>
+<p><em>Note: For standard scMultiomics data, you must map the feature space first, as demonstrated in the Pretraining section 1.1 .</em></p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load the raw data and set the index as the Ensembl gene ID (Accession)</span>
+<span class="n">ft_adata</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s2">&quot;../../data/sample/raw.gastrulation_e75.h5ad&quot;</span><span class="p">)</span> <span class="c1"># example data included in the scDynOmics github repository relative to this notebook</span>
+<span class="n">ft_adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ft_adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">index</span>
+<span class="n">ft_adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">ft_adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s1">&#39;Accession&#39;</span><span class="p">]</span>
+<span class="n">ft_adata</span><span class="o">.</span><span class="n">var</span> <span class="o">=</span> <span class="n">ft_adata</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Accession&#39;</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Overview of the adata object: </span><span class="si">{</span><span class="n">ft_adata</span><span class="si">}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Overview of the adata object: AnnData object with n_obs × n_vars = 10 × 53801
+    obs: &#39;barcode&#39;, &#39;sample&#39;, &#39;stage&#39;, &#39;sequencing.batch&#39;, &#39;theiler&#39;, &#39;doub.density&#39;, &#39;doublet&#39;, &#39;cluster&#39;, &#39;cluster.sub&#39;, &#39;cluster.stage&#39;, &#39;cluster.theiler&#39;, &#39;stripped&#39;, &#39;celltype&#39;, &#39;colour&#39;, &#39;umapX&#39;, &#39;umapY&#39;, &#39;haem_gephiX&#39;, &#39;haem_gephiY&#39;, &#39;haem_subclust&#39;, &#39;endo_gephiX&#39;, &#39;endo_gephiY&#39;, &#39;endo_trajectoryName&#39;, &#39;endo_trajectoryDPT&#39;, &#39;endo_gutX&#39;, &#39;endo_gutY&#39;, &#39;endo_gutDPT&#39;, &#39;endo_gutCluster&#39;, &#39;cell_velocyto_loom&#39;
+    var: &#39;Chromosome&#39;, &#39;End&#39;, &#39;Start&#39;, &#39;Strand&#39;, &#39;name&#39;
+    obsm: &#39;X_pca&#39;, &#39;X_umap&#39;
+    layers: &#39;spliced&#39;, &#39;unspliced&#39;
+
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># WARNING: adata.X seems to be already log-transformed. -&gt; it is not, so this can be ignored.</span>
+<span class="c1"># https://github.com/scverse/scanpy/issues/1333</span>
+<span class="n">pped_adata</span> <span class="o">=</span> <span class="n">pp</span><span class="o">.</span><span class="n">pipeline</span><span class="p">(</span>
+    <span class="n">ft_adata</span><span class="p">,</span>
+    <span class="n">ref_adata</span> <span class="o">=</span> <span class="n">ref_adata</span><span class="p">,</span>
+    <span class="n">layers</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;spliced&#39;</span><span class="p">,</span> <span class="s1">&#39;unspliced&#39;</span><span class="p">],</span>
+    <span class="n">matching_strategy</span> <span class="o">=</span> <span class="s1">&#39;stratify&#39;</span><span class="p">,</span>
+    <span class="n">filtering</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">min_genes</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">min_cells</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">remove_outliers</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">log1p</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">normalizing</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">target_sum</span> <span class="o">=</span> <span class="mf">1e4</span><span class="p">,</span>
+    <span class="n">methods</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;tpm&#39;</span><span class="p">,</span> <span class="s1">&#39;tpm&#39;</span><span class="p">],</span>
+    <span class="n">remove_mt</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Overview of the adata object: </span><span class="si">{</span><span class="n">pped_adata</span><span class="si">}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WARNING: adata.X seems to be already log-transformed.
+
+Overview of the adata object: AnnData object with n_obs × n_vars = 9 × 7870
+    obs: &#39;barcode&#39;, &#39;sample&#39;, &#39;stage&#39;, &#39;sequencing.batch&#39;, &#39;theiler&#39;, &#39;doub.density&#39;, &#39;doublet&#39;, &#39;cluster&#39;, &#39;cluster.sub&#39;, &#39;cluster.stage&#39;, &#39;cluster.theiler&#39;, &#39;stripped&#39;, &#39;celltype&#39;, &#39;colour&#39;, &#39;umapX&#39;, &#39;umapY&#39;, &#39;haem_gephiX&#39;, &#39;haem_gephiY&#39;, &#39;haem_subclust&#39;, &#39;endo_gephiX&#39;, &#39;endo_gephiY&#39;, &#39;endo_trajectoryName&#39;, &#39;endo_trajectoryDPT&#39;, &#39;endo_gutX&#39;, &#39;endo_gutY&#39;, &#39;endo_gutDPT&#39;, &#39;endo_gutCluster&#39;, &#39;cell_velocyto_loom&#39;
+    var: &#39;Chromosome&#39;, &#39;End&#39;, &#39;Start&#39;, &#39;Strand&#39;, &#39;name.original&#39;, &#39;name&#39;, &#39;type&#39;, &#39;chr&#39;, &#39;start&#39;, &#39;end&#39;, &#39;strand&#39;, &#39;promoters&#39;
+    uns: &#39;log1p&#39;
+    obsm: &#39;X_pca&#39;, &#39;X_umap&#39;
+    layers: &#39;spliced&#39;, &#39;unspliced&#39;
+
+</pre></div></div>
+</div>
+</section>
+<section id="2.2:-Monomodal-Processing">
+<h3>2.2: Monomodal Processing<a class="headerlink" href="#2.2:-Monomodal-Processing" title="Link to this heading"></a></h3>
+<p>If you are not using multimodal data, you can process raw monomodal read counts directly. This approach also supports Highly Variable Gene (HVG) selection.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Default to use adata.X. No need to specify if you don&#39;t have any other layers.</span>
+<span class="n">pped_adata</span> <span class="o">=</span> <span class="n">pp</span><span class="o">.</span><span class="n">pipeline</span><span class="p">(</span>
+    <span class="n">ft_adata</span><span class="p">,</span>
+    <span class="n">ref_adata</span> <span class="o">=</span> <span class="n">ref_adata</span><span class="p">,</span>
+    <span class="n">matching_strategy</span> <span class="o">=</span> <span class="s1">&#39;stratify&#39;</span><span class="p">,</span>
+    <span class="n">filtering</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">min_genes</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">min_cells</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">remove_outliers</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">log1p</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">normalizing</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">target_sum</span> <span class="o">=</span> <span class="mf">1e4</span><span class="p">,</span>
+    <span class="n">methods</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;tpm&#39;</span><span class="p">],</span>
+    <span class="n">remove_mt</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">n_top_genes</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span>
+    <span class="n">hvg_flavor</span> <span class="o">=</span> <span class="s1">&#39;seurat&#39;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Overview of the adata object: </span><span class="si">{</span><span class="n">pped_adata</span><span class="si">}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/ag_klughammer/gyu/.conda/envs/pg_0/lib/python3.11/site-packages/scanpy/preprocessing/_simple.py:293: ImplicitModificationWarning: Trying to modify attribute `.var` of view, initializing view as actual.
+  adata.var[&#34;n_cells&#34;] = number
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Overview of the adata object: AnnData object with n_obs × n_vars = 8 × 2000
+    obs: &#39;barcode&#39;, &#39;sample&#39;, &#39;stage&#39;, &#39;sequencing.batch&#39;, &#39;theiler&#39;, &#39;doub.density&#39;, &#39;doublet&#39;, &#39;cluster&#39;, &#39;cluster.sub&#39;, &#39;cluster.stage&#39;, &#39;cluster.theiler&#39;, &#39;stripped&#39;, &#39;celltype&#39;, &#39;colour&#39;, &#39;umapX&#39;, &#39;umapY&#39;, &#39;haem_gephiX&#39;, &#39;haem_gephiY&#39;, &#39;haem_subclust&#39;, &#39;endo_gephiX&#39;, &#39;endo_gephiY&#39;, &#39;endo_trajectoryName&#39;, &#39;endo_trajectoryDPT&#39;, &#39;endo_gutX&#39;, &#39;endo_gutY&#39;, &#39;endo_gutDPT&#39;, &#39;endo_gutCluster&#39;, &#39;cell_velocyto_loom&#39;, &#39;n_genes&#39;, &#39;n_genes_by_counts&#39;, &#39;log1p_n_genes_by_counts&#39;, &#39;total_counts&#39;, &#39;log1p_total_counts&#39;, &#39;pct_counts_in_top_20_genes&#39;, &#39;outlier&#39;
+    var: &#39;Chromosome&#39;, &#39;End&#39;, &#39;Start&#39;, &#39;Strand&#39;, &#39;name.original&#39;, &#39;name&#39;, &#39;type&#39;, &#39;chr&#39;, &#39;start&#39;, &#39;end&#39;, &#39;strand&#39;, &#39;promoters&#39;, &#39;n_cells_by_counts&#39;, &#39;mean_counts&#39;, &#39;log1p_mean_counts&#39;, &#39;pct_dropout_by_counts&#39;, &#39;total_counts&#39;, &#39;log1p_total_counts&#39;, &#39;n_cells&#39;, &#39;highly_variable&#39;, &#39;means&#39;, &#39;dispersions&#39;, &#39;dispersions_norm&#39;
+    uns: &#39;log1p&#39;, &#39;hvg&#39;
+    obsm: &#39;X_pca&#39;, &#39;X_umap&#39;
+    layers: &#39;spliced&#39;, &#39;unspliced&#39;
+
+</pre></div></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="0.make_ref.html" class="btn btn-neutral float-left" title="Building Genome Reference Files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="2.pt.html" class="btn btn-neutral float-right" title="Pretraining" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scdynomics.bimodal_pretrain &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="scdynomics.FT_Encoder" href="scdynomics.FT_Encoder.html" />
+    <link rel="prev" title="scdynomics.Masked_Pretrainer" href="scdynomics.Masked_Pretrainer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.Masked_Pretrainer.html">scdynomics.Masked_Pretrainer</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">scdynomics.bimodal_pretrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scdynomics.bimodal_pretrain"><code class="docutils literal notranslate"><span class="pre">bimodal_pretrain()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Encoder.html">scdynomics.FT_Encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Masked_Tuner.html">scdynomics.FT_Masked_Tuner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_MLP_Classifier.html">scdynomics.FT_MLP_Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_kfold_classification.html">scdynomics.ft_kfold_classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_predict.html">scdynomics.ft_clf_predict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_explain.html">scdynomics.ft_clf_explain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.utils.html">scdynomics.utils</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+      <li class="breadcrumb-item active">scdynomics.bimodal_pretrain</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/generated/scdynomics.bimodal_pretrain.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="scdynomics-bimodal-pretrain">
+<h1>scdynomics.bimodal_pretrain<a class="headerlink" href="#scdynomics-bimodal-pretrain" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.bimodal_pretrain">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.</span></span><span class="sig-name descname"><span class="pre">bimodal_pretrain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_corpus_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mod1_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'X'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mod2_layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'pan_promoter'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataloader_worker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrainer_ckpt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_dict_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'../data/gene_dict/token_dict.json.gz'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_root_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'../logs'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ndevices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accelerator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'cpu'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="headerlink" href="#scdynomics.bimodal_pretrain" title="Link to this definition"></a></dt>
+<dd><p>Pretraining pipeline for bimodal data</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>config_path</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></dt><dd><p>The path to the JSON configuration file containing dataloader and trainer hyperparameters.</p>
+</dd>
+<dt><strong>data_corpus_path</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></dt><dd><p>The path to the preprocessed data corpus file.</p>
+</dd>
+<dt><strong>mod1_layer</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;X&quot;</span></code>)</dt><dd><p>The layer name of modality 1 in the data corpus file.</p>
+</dd>
+<dt><strong>mod2_layer</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;pan_promoter&quot;</span></code>)</dt><dd><p>The layer name of modality 2 in the data corpus file.</p>
+</dd>
+<dt><strong>valid_fraction</strong>: <code class="docutils literal notranslate"><span class="pre">float</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0.001</span></code>)</dt><dd><p>The fraction of the data to be reserved for validation.</p>
+</dd>
+<dt><strong>dataloader_worker</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">10</span></code>)</dt><dd><p>The number of workers to be used for data loading.</p>
+</dd>
+<dt><strong>pretrainer_ckpt</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The path to an existing pretrainer checkpoint file.
+If None, the model will be randomly initialized and trained from scratch.</p>
+</dd>
+<dt><strong>token_dict_path</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;../data/gene_dict/token_dict.json.gz&quot;</span></code>)</dt><dd><p>The path to the token dictionary file used to map genes to tokens.</p>
+</dd>
+<dt><strong>default_root_dir</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;../logs&quot;</span></code>)</dt><dd><p>The default root directory for saving PyTorch Lightning logs and checkpoints.</p>
+</dd>
+<dt><strong>seed</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">42</span></code>)</dt><dd><p>The random seed for reproducibility across runs.</p>
+</dd>
+<dt><strong>ndevices</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">1</span></code>)</dt><dd><p>The number of accelerator devices to be used for training.</p>
+</dd>
+<dt><strong>accelerator</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> (default: <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code>)</dt><dd><p>The accelerator to be used for training.
+It can be “auto”, “cuda”, “mps”, or “cpu”.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">tuple</span></code></dt><dd><dl class="simple">
+<dt><strong>trainer</strong>: <code class="docutils literal notranslate"><span class="pre">pytorch_lightning.Trainer</span></code></dt><dd><p>The instantiated and executed pytorch_lightning.Trainer object.</p>
+</dd>
+<dt><strong>model</strong>: <code class="docutils literal notranslate"><span class="pre">Masked_Pretrainer</span></code></dt><dd><p>The trained pretrainer model object.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scdynomics.Masked_Pretrainer.html" class="btn btn-neutral float-left" title="scdynomics.Masked_Pretrainer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scdynomics.FT_Encoder.html" class="btn btn-neutral float-right" title="scdynomics.FT_Encoder" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

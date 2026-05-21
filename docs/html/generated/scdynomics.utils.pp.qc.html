@@ -1,0 +1,208 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scdynomics.utils.pp.qc &mdash; scDynOmics  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a80ce3f1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="scdynomics.utils.ref" href="scdynomics.utils.ref.html" />
+    <link rel="prev" title="scdynomics.utils.pp.normalize" href="scdynomics.utils.pp.normalize.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scDynOmics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.Masked_Pretrainer.html">scdynomics.Masked_Pretrainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.bimodal_pretrain.html">scdynomics.bimodal_pretrain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Encoder.html">scdynomics.FT_Encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_Masked_Tuner.html">scdynomics.FT_Masked_Tuner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.FT_MLP_Classifier.html">scdynomics.FT_MLP_Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_kfold_classification.html">scdynomics.ft_kfold_classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_predict.html">scdynomics.ft_clf_predict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scdynomics.ft_clf_explain.html">scdynomics.ft_clf_explain</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="scdynomics.utils.html">scdynomics.utils</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.html#scdynomics.utils.l1_normalize"><code class="docutils literal notranslate"><span class="pre">l1_normalize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.data.html">scdynomics.utils.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.json.html">scdynomics.utils.json</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="scdynomics.utils.pp.html">scdynomics.utils.pp</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.pp.html#scdynomics.utils.pp.pipeline"><code class="docutils literal notranslate"><span class="pre">pipeline()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.pp.align.html">scdynomics.utils.pp.align</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scdynomics.utils.pp.normalize.html">scdynomics.utils.pp.normalize</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">scdynomics.utils.pp.qc</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.ref.html">scdynomics.utils.ref</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scdynomics.utils.trainer.html">scdynomics.utils.trainer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scDynOmics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="scdynomics.utils.html">scdynomics.utils</a></li>
+          <li class="breadcrumb-item"><a href="scdynomics.utils.pp.html">scdynomics.utils.pp</a></li>
+      <li class="breadcrumb-item active">scdynomics.utils.pp.qc</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/generated/scdynomics.utils.pp.qc.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-scdynomics.utils.pp.qc">
+<span id="scdynomics-utils-pp-qc"></span><h1>scdynomics.utils.pp.qc<a class="headerlink" href="#module-scdynomics.utils.pp.qc" title="Link to this heading"></a></h1>
+<p>For filtering low quality cells</p>
+<p>author: jy</p>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#scdynomics.utils.pp.qc.filter_multimodal_adata" title="scdynomics.utils.pp.qc.filter_multimodal_adata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filter_multimodal_adata</span></code></a>(adata[, layers, ...])</p></td>
+<td><p>Two QC filters to pre-process the multimodal adata.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#scdynomics.utils.pp.qc.qc_metrics" title="scdynomics.utils.pp.qc.qc_metrics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qc_metrics</span></code></a>([adata, min_genes, percent_top, ...])</p></td>
+<td><p>QC with controling on n_genes and mt genes.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.pp.qc.filter_multimodal_adata">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.pp.qc.</span></span><span class="sig-name descname"><span class="pre">filter_multimodal_adata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">anndata.AnnData</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[None]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_genes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_cells</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">percent_top</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_outliers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log1p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_mono</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">anndata.AnnData</span></span></span><a class="headerlink" href="#scdynomics.utils.pp.qc.filter_multimodal_adata" title="Link to this definition"></a></dt>
+<dd><p>Two QC filters to pre-process the multimodal adata.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>adata</strong>: <code class="docutils literal notranslate"><span class="pre">ad.AnnData</span></code></dt><dd><p>The multimodal annotated data matrix to be filtered.</p>
+</dd>
+<dt><strong>layers</strong>: <code class="docutils literal notranslate"><span class="pre">list</span></code> (default: <code class="docutils literal notranslate"><span class="pre">[None]</span></code>)</dt><dd><p>List of layers in the AnnData object corresponding to different modalities.</p>
+</dd>
+<dt><strong>min_genes</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">200</span></code>)</dt><dd><p>Minimum number of genes expressed required for a cell to pass filtering per modality.</p>
+</dd>
+<dt><strong>min_cells</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>Minimum number of cells required for a gene to be retained.</p>
+</dd>
+<dt><strong>percent_top</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">20</span></code>)</dt><dd><p>Proportions of counts in top-expressed genes to calculate.</p>
+</dd>
+<dt><strong>remove_outliers</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>If True, removes identified outlier cells based on MADs.</p>
+</dd>
+<dt><strong>log1p</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>If True, computes log1p transformed metrics.</p>
+</dd>
+<dt><strong>remove_mono</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</dt><dd><p>If True, removes cells that only express data in a single modality.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">ad.AnnData</span></code></dt><dd><p>The filtered multimodal AnnData object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scdynomics.utils.pp.qc.qc_metrics">
+<span class="sig-prename descclassname"><span class="pre">scdynomics.utils.pp.qc.</span></span><span class="sig-name descname"><span class="pre">qc_metrics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">anndata.AnnData</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_genes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">percent_top</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_outliers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log1p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">anndata.AnnData</span></span></span><a class="headerlink" href="#scdynomics.utils.pp.qc.qc_metrics" title="Link to this definition"></a></dt>
+<dd><p>QC with controling on n_genes and mt genes.</p>
+<p>Refering to:
+sc-best-practices.org/preprocessing_visualization/quality_control.html</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="simple">
+<dt><strong>adata</strong>: <code class="docutils literal notranslate"><span class="pre">ad.AnnData</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</dt><dd><p>The annotated data matrix to be filtered.</p>
+</dd>
+<dt><strong>min_genes</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">200</span></code>)</dt><dd><p>Minimum number of genes expressed required for a cell to pass filtering.</p>
+</dd>
+<dt><strong>percent_top</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (default: <code class="docutils literal notranslate"><span class="pre">20</span></code>)</dt><dd><p>Proportions of counts in top-expressed genes to calculate as a QC metric.</p>
+</dd>
+<dt><strong>remove_outliers</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>If True, removes identified outlier cells based on median absolute deviation (MAD).</p>
+</dd>
+<dt><strong>log1p</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</dt><dd><p>If True, computes log1p transformed metrics during the QC process.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns: <code class="docutils literal notranslate"><span class="pre">ad.AnnData</span></code></dt><dd><p>The quality-controlled AnnData object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scdynomics.utils.pp.normalize.html" class="btn btn-neutral float-left" title="scdynomics.utils.pp.normalize" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scdynomics.utils.ref.html" class="btn btn-neutral float-right" title="scdynomics.utils.ref" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, JackSSK.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
