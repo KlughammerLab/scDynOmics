@@ -35,7 +35,7 @@ python scripts/test.py --data_dir ./data --log_dir ./logs/test/
 
 ## Tutorial
 
-The documentation and tutorial notebooks are available at [here](https://scdynomics.readthedocs.io/).
+The documentation and tutorial notebooks are available at [here](https://klughammerlab.github.io/scDynOmics/html/index.html).
 
 
 ## Reference
