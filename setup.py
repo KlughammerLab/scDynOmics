@@ -11,7 +11,7 @@ setuptools.setup(
     description = "scDynOmics Alpha Ver",
     long_description = long_description,
     long_description_content_type = "text/markdown",
-    url = "TBD",
+    url = "https://github.com/KlughammerLab/scDynOmics",
     project_urls = {"Bug Tracker": "TBD",},
     packages = setuptools.find_packages(exclude=["docs", "docs.*"]),
     classifiers = [
