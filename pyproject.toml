@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools", "setuptools_scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scdynomics"
+description = "Optimized, pretrainable, multiomics-capable transformer for single-cell omics"
+authors = [
+  { name = "JackSSk", email = "gyu17@alumni.jh.edu"}, 
+  { name = "Simon Mages", email = "g.yu@lmu.de" }
+]
+maintainers = [
+    {name = "Jan Watter"},
+    {name = "JackSSk"},
+    {name = "Simon Mages"}
+]
+readme = "README.md"
+license = "MIT" 
+requires-python = ">=3.11"
+
+dependencies = [
+  "hdf5plugin >= 4.3.0",
+  "h5py >= 3.10.0",
+  "intervaltree >= 3.1.0",
+  "scanpy >= 1.9.6",
+  "anndata >= 0.10.3",
+  "torch >= 2.6.0",
+  "pytorch_lightning >= 2.2.0",
+  "torchmetrics >= 1.6.1",
+  "captum >= 0.8.0",
+  "pandas >= 2.2.0",
+  "numpy >= 1.26.4",
+  "scipy >= 1.11.4",
+  "scib >= 1.1.5"
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dynamic = ["version"]
+
+[project.urls]
+Source = "https://github.com/KlughammerLab/scDynOmics"
+Documentation = "https://klughammerlab.github.io/scDynOmics/html/index.html"
+
+[tool.setuptools_scm]
+local_scheme = "no-local-version"
+
+[tool.setuptools.packages.find]
+include = ["scdynomics*"]
+exclude = ["data*"]
